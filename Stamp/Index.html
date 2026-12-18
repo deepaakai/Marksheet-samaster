@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DSEU Examination Stamp Maker (Exact Red & Tight Spacing)</title>
+<title>DSEU Examination Stamp Maker – Exact Proportions & Free Drag</title>
 <style>
   * { box-sizing: border-box; }
 
@@ -46,8 +46,8 @@
     background: #2563eb;
     color: #fff;
     border: none;
-    padding: 8px 14px;
-    font-size: 12.5px;
+    padding: 8px 13px;
+    font-size: 12px;
     font-weight: bold;
     border-radius: 4px;
     cursor: pointer;
@@ -62,9 +62,9 @@
 
   .workspace {
     display: grid;
-    grid-template-columns: 410px 1fr;
+    grid-template-columns: 420px 1fr;
     gap: 16px;
-    padding: 16px;
+    padding: 14px;
     flex: 1;
   }
 
@@ -92,12 +92,12 @@
   }
 
   .section-title {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: bold;
     color: #93c5fd;
     margin: 0 0 8px 0;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
   }
 
   .field {
@@ -113,6 +113,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 6px;
   }
 
   .field input[type="text"],
@@ -160,14 +161,14 @@
     justify-content: center;
     background: #334155;
     border-radius: 6px;
-    padding: 20px;
+    padding: 18px;
     position: relative;
     min-height: 500px;
   }
 
   .canvas-card {
-    width: 500px;
-    height: 500px;
+    width: 480px;
+    height: 480px;
     max-width: 100%;
     background-color: #ffffff;
     border-radius: 8px;
@@ -175,17 +176,27 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px;
+    padding: 8px;
+    position: relative;
   }
 
-  .canvas-card.checker {
+  .canvas-card.bg-paper {
+    background-color: #fdfcf7;
     background-image:
-      linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
-      linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
-      linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
-    background-size: 20px 20px;
-    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      radial-gradient(rgba(0,0,0,0.035) 1px, transparent 0),
+      radial-gradient(rgba(0,0,0,0.025) 1px, transparent 0);
+    background-size: 14px 14px;
+    background-position: 0 0, 7px 7px;
+  }
+
+  .canvas-card.bg-checker {
+    background-image:
+      linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+      linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+      linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+    background-size: 18px 18px;
+    background-position: 0 0, 0 9px, 9px -9px, -9px 0px;
     background-color: #ffffff;
   }
 
@@ -194,14 +205,16 @@
     height: 100%;
     display: block;
     shape-rendering: geometricPrecision;
+    touch-action: none;
+    user-select: none;
   }
 
-  .hint-box {
-    margin-top: 12px;
+  .drag-hint {
+    margin-top: 10px;
     font-size: 11.5px;
     color: #e2e8f0;
     background: rgba(15, 23, 42, 0.75);
-    padding: 8px 12px;
+    padding: 7px 12px;
     border-radius: 4px;
     text-align: center;
     max-width: 540px;
@@ -211,12 +224,12 @@
 <body>
 
 <div class="topbar">
-  <h1>🔴 DSEU Examination Stamp Maker (Deep Red + Tight Natural Text)</h1>
+  <h1>🔴 DSEU Examination Stamp Maker (40mm Real Size + Free Arc + Drag Stars/Logo)</h1>
   <div class="top-actions">
-    <button class="btn green" onclick="downloadPNG()">⬇ Download Transparent PNG (1600px)</button>
+    <button class="btn green" onclick="downloadPNG()">⬇ Download Transparent PNG</button>
+    <button class="btn" onclick="downloadPaperPNG()">⬇ Download on White Paper PNG</button>
     <button class="btn" onclick="downloadSVG()">⬇ Download SVG</button>
-    <button class="btn orange" onclick="resetDefaults()">↺ Reset Exact DSEU</button>
-    <button class="btn gray" onclick="toggleBg()">◐ White / Checker BG</button>
+    <button class="btn orange" onclick="resetDefaults()">↺ Reset Default</button>
   </div>
 </div>
 
@@ -224,131 +237,200 @@
   <!-- LEFT CONTROLS -->
   <div class="controls-panel">
 
-    <!-- 1. UPLOAD FULL LOGO -->
+    <!-- 1. FULL LOGO UPLOAD -->
     <div class="section" style="background:#1e293b; padding:10px; border-radius:5px; border:1px solid #3b82f6;">
-      <div class="section-title" style="color:#60a5fa;">⭐ अपना पूरा DSEU लोगो यहाँ अपलोड करें</div>
+      <div class="section-title" style="color:#60a5fa;">⭐ पूरा DSEU लोगो अपलोड करें (Drag भी कर सकते हैं)</div>
       <div class="field">
         <label>लोगो इमेज चुनें (PNG/JPG)</label>
         <input type="file" id="logo-upload" accept="image/*" onchange="handleLogoUpload(this)">
       </div>
-      <div class="field">
-        <label>
-          <span><input type="checkbox" id="remove-white-bg" checked onchange="processAndRenderLogo()"> सफ़ेद बैकग्राउंड हटाएं</span>
-        </label>
-      </div>
-      <div class="field">
-        <label>
-          <span><input type="checkbox" id="tint-logo-to-ink" checked onchange="processAndRenderLogo()"> लोगो को स्टाम्प के लाल रंग में बदलें</span>
-        </label>
+      <div class="row-2">
+        <div class="field">
+          <label><input type="checkbox" id="remove-white-bg" checked onchange="processAndRenderLogo()"> सफ़ेद BG हटाएं</label>
+        </div>
+        <div class="field">
+          <label><input type="checkbox" id="tint-logo-to-ink" checked onchange="processAndRenderLogo()"> रंग लाल मैच करें</label>
+        </div>
       </div>
       <div class="row-3">
         <div class="field">
-          <label>Logo Size <span id="lbl-emblem-scale">0.90</span></label>
-          <input type="range" id="emblem-scale" min="0.35" max="1.5" step="0.02" value="0.90" oninput="renderStamp()">
+          <label>Logo Size <span id="lbl-logo-scale">1.00</span></label>
+          <input type="range" id="logo-scale" min="0.25" max="2.2" step="0.02" value="1.00" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Y Pos <span id="lbl-emblem-y">300</span></label>
-          <input type="range" id="emblem-y" min="180" max="390" step="1" value="300" oninput="renderStamp()">
+          <label>X <span id="lbl-logo-x">300</span></label>
+          <input type="range" id="logo-x" min="180" max="420" step="1" value="300" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>X Pos <span id="lbl-emblem-x">300</span></label>
-          <input type="range" id="emblem-x" min="240" max="360" step="1" value="300" oninput="renderStamp()">
+          <label>Y <span id="lbl-logo-y">305</span></label>
+          <input type="range" id="logo-y" min="180" max="420" step="1" value="305" oninput="renderStamp()">
         </div>
       </div>
       <button class="btn gray" style="padding:4px 8px;font-size:11px;" onclick="clearLogoUpload()">Remove Logo</button>
     </div>
 
-    <!-- 2. ARC TEXTS -->
+    <!-- 2. STAMP DIAMETER & RINGS (REAL 40mm SCALE: 10 units = 1mm) -->
     <div class="section">
-      <div class="section-title">1. गोल टेक्स्ट (Top & Bottom Arc)</div>
+      <div class="section-title">1. स्टाम्प का असली साइज (Real Stamp Diameter in mm)</div>
+      <div class="row-2">
+        <div class="field">
+          <label>बाहरी गोला Radius (mm) <span id="lbl-diam-mm">40.0 mm</span></label>
+          <input type="range" id="r-outer" min="130" max="255" step="1" value="200" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>अंदरूनी गोला Radius <span id="lbl-r2">148</span></label>
+          <input type="range" id="r-inner" min="95" max="225" step="1" value="148" oninput="renderStamp()">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Outer Line मोटाई <span id="lbl-w1">4.2</span></label>
+          <input type="range" id="w-outer" min="1" max="12" step="0.5" value="4.2" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Inner Line मोटाई <span id="lbl-w2">3.8</span></label>
+          <input type="range" id="w-inner" min="1" max="12" step="0.5" value="3.8" oninput="renderStamp()">
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. TOP ARC TEXT (UNRESTRICTED SPAN + FREE SIZE) -->
+    <div class="section">
+      <div class="section-title">2. ऊपर का गोल टेक्स्ट (DELHI ... UNIVERSITY)</div>
       <div class="field">
         <label>Top Text</label>
         <input type="text" id="txt-top" value="DELHI SKILL AND ENTREPRENEURSHIP UNIVERSITY" oninput="renderStamp()">
       </div>
-      <div class="field">
-        <label>Bottom Text (स्टार अपने-आप साथ लगेंगे)</label>
-        <input type="text" id="txt-bottom" value="EXAMINATION BRANCH" oninput="renderStamp()">
+      <div class="row-2">
+        <div class="field">
+          <label>Font Size (Free) <span id="lbl-arc-size">27</span></label>
+          <input type="range" id="arc-font-size" min="10" max="70" step="0.5" value="27" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Arc Span (डिग्री) <span id="lbl-top-span">192°</span></label>
+          <input type="range" id="top-span" min="80" max="240" step="1" value="192" oninput="renderStamp()">
+        </div>
       </div>
       <div class="row-2">
         <div class="field">
-          <label>Arc Font Size <span id="lbl-arc-size">25.5</span></label>
-          <input type="range" id="arc-font-size" min="16" max="36" step="0.5" value="25.5" oninput="renderStamp()">
+          <label>Text Band Radius Offset <span id="lbl-top-offset">0</span></label>
+          <input type="range" id="top-offset" min="-30" max="30" step="0.5" value="0" oninput="renderStamp()">
         </div>
+        <div class="field">
+          <label>Letter Spacing <span id="lbl-top-ls">0.5</span></label>
+          <input type="range" id="arc-ls" min="-3" max="15" step="0.2" value="0.5" oninput="renderStamp()">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Text Stretch X <span id="lbl-top-sx">1.00</span></label>
+          <input type="range" id="top-scale-x" min="0.65" max="1.45" step="0.02" value="1.00" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label><input type="checkbox" id="top-autofit" checked onchange="renderStamp()"> पूरे Arc में Auto-Fit करें</label>
+        </div>
+      </div>
+      <div class="row-2">
         <div class="field">
           <label>Font Family</label>
           <select id="arc-font-family" onchange="renderStamp()">
-            <option value="'Arial Narrow', Arial, Helvetica, sans-serif" selected>Arial Narrow / Bold</option>
+            <option value="'Arial Narrow', Arial, Helvetica, sans-serif" selected>Arial Narrow</option>
             <option value="Arial, Helvetica, sans-serif">Arial Standard</option>
             <option value="'Trebuchet MS', Arial, sans-serif">Trebuchet MS</option>
             <option value="'Calibri', Arial, sans-serif">Calibri</option>
+            <option value="Verdana, sans-serif">Verdana</option>
           </select>
         </div>
-      </div>
-      <div class="row-2">
         <div class="field">
           <label>Font Weight</label>
           <select id="arc-font-weight" onchange="renderStamp()">
             <option value="bold" selected>Bold (700)</option>
             <option value="900">Extra Bold (900)</option>
-            <option value="600">Semi Bold (600)</option>
+            <option value="normal">Regular (400)</option>
           </select>
         </div>
-        <div class="field">
-          <label>Letter Spacing <span id="lbl-arc-ls">1.0</span></label>
-          <input type="range" id="arc-ls" min="-1" max="4" step="0.2" value="1.0" oninput="renderStamp()">
-        </div>
+      </div>
+    </div>
+
+    <!-- 4. BOTTOM ARC TEXT -->
+    <div class="section">
+      <div class="section-title">3. नीचे का गोल टेक्स्ट (EXAMINATION BRANCH)</div>
+      <div class="field">
+        <label>Bottom Text</label>
+        <input type="text" id="txt-bottom" value="EXAMINATION BRANCH" oninput="renderStamp()">
       </div>
       <div class="row-2">
         <div class="field">
-          <label>Top Span <span id="lbl-top-span">152°</span></label>
-          <input type="range" id="top-span" min="110" max="175" step="1" value="152" oninput="renderStamp()">
+          <label>Bottom Span (डिग्री) <span id="lbl-bot-span">64°</span></label>
+          <input type="range" id="bottom-span" min="25" max="150" step="1" value="64" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Bottom Span <span id="lbl-bot-span">74°</span></label>
-          <input type="range" id="bottom-span" min="50" max="120" step="1" value="74" oninput="renderStamp()">
+          <label>Bottom Radius Offset <span id="lbl-bot-offset">0</span></label>
+          <input type="range" id="bottom-offset" min="-30" max="30" step="0.5" value="0" oninput="renderStamp()">
         </div>
       </div>
       <div class="field">
-        <label><input type="checkbox" id="inline-stars" checked onchange="renderStamp()"> नीचे टेक्स्ट के साथ स्टार (★ EXAMINATION BRANCH ★) लगाएं</label>
+        <label><input type="checkbox" id="bot-autofit" checked onchange="renderStamp()"> Bottom Arc Auto-Fit</label>
       </div>
     </div>
 
-    <!-- 3. RINGS -->
+    <!-- 5. FREE DRAGGABLE STARS -->
     <div class="section">
-      <div class="section-title">2. रिंग और गोलाई (Double Circle)</div>
-      <div class="row-2">
+      <div class="section-title">4. दोनों स्टार (स्वतंत्र – Drag करके कहीं भी रखें)</div>
+      <div class="field">
+        <label><input type="checkbox" id="show-stars" checked onchange="renderStamp()"> स्टार दिखाएं (Show Stars)</label>
+      </div>
+      <div class="row-3">
         <div class="field">
-          <label>Outer Radius <span id="lbl-r1">284</span></label>
-          <input type="range" id="r-outer" min="250" max="292" step="1" value="284" oninput="renderStamp()">
+          <label>Star Size <span id="lbl-star-size">19</span></label>
+          <input type="range" id="star-size" min="8" max="45" step="0.5" value="19" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Inner Radius <span id="lbl-r2">204</span></label>
-          <input type="range" id="r-inner" min="165" max="245" step="1" value="204" oninput="renderStamp()">
+          <label>Left Star Angle° <span id="lbl-star-lang">142</span></label>
+          <input type="range" id="star-left-angle" min="0" max="360" step="1" value="142" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Left Star Radius <span id="lbl-star-lrad">174</span></label>
+          <input type="range" id="star-left-radius" min="60" max="270" step="1" value="174" oninput="renderStamp()">
         </div>
       </div>
       <div class="row-2">
         <div class="field">
-          <label>Outer Thickness <span id="lbl-w1">4.5</span></label>
-          <input type="range" id="w-outer" min="1.5" max="9" step="0.5" value="4.5" oninput="renderStamp()">
+          <label>Right Star Angle° <span id="lbl-star-rang">38</span></label>
+          <input type="range" id="star-right-angle" min="0" max="360" step="1" value="38" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Inner Thickness <span id="lbl-w2">4.0</span></label>
-          <input type="range" id="w-inner" min="1.5" max="9" step="0.5" value="4.0" oninput="renderStamp()">
+          <label>Right Star Radius <span id="lbl-star-rrad">174</span></label>
+          <input type="range" id="star-right-radius" min="60" max="270" step="1" value="174" oninput="renderStamp()">
         </div>
       </div>
     </div>
 
-    <!-- 4. COLOR -->
+    <!-- 6. COLOR, WHITE PAPER & TEXTURE -->
     <div class="section">
-      <div class="section-title">3. स्टाम्प का गहरा लाल रंग (Ink Color)</div>
+      <div class="section-title">5. रंग, सफ़ेद पेपर और स्टाम्प टेक्सचर</div>
       <div class="row-2">
         <div class="field">
-          <label>Ink Red Color</label>
+          <label>Stamp Red Color</label>
           <input type="color" id="ink-color" value="#c81e24" oninput="renderStamp()">
         </div>
         <div class="field">
           <label>Opacity <span id="lbl-opacity">0.95</span></label>
-          <input type="range" id="ink-opacity" min="0.5" max="1" step="0.02" value="0.95" oninput="renderStamp()">
+          <input type="range" id="ink-opacity" min="0.45" max="1" step="0.02" value="0.95" oninput="renderStamp()">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Preview / Paper BG</label>
+          <select id="bg-mode" onchange="updateBgMode()">
+            <option value="white" selected>White Paper</option>
+            <option value="paper">Textured White Paper</option>
+            <option value="checker">Transparent (Checker)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ink Grain / Roughness <span id="lbl-grain">0</span></label>
+          <input type="range" id="grain-strength" min="0" max="100" step="5" value="0" oninput="renderStamp()">
         </div>
       </div>
     </div>
@@ -358,40 +440,69 @@
   <!-- RIGHT PREVIEW -->
   <div class="preview-panel">
     <div class="canvas-card" id="canvas-card">
+      <!-- 600x600 viewBox = 60mm x 60mm canvas (10 units = 1mm) -->
       <svg id="stamp-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 600">
         <defs>
+          <!-- Safe subtle grain filter (never destroys text) -->
+          <filter id="safe-grain" x="-2%" y="-2%" width="104%" height="104%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" result="noise"/>
+            <feColorMatrix in="noise" type="matrix"
+              values="0 0 0 0 0
+                      0 0 0 0 0
+                      0 0 0 0 0
+                      0 0 0 0.55 0.72" result="alphaNoise"/>
+            <feComposite in="SourceGraphic" in2="alphaNoise" operator="in"/>
+          </filter>
+
           <path id="path-top" d=""/>
           <path id="path-bottom" d=""/>
+
+          <!-- Star reusable definitions (5-point solid star) -->
+          <g id="star-shape">
+            <polygon id="star-poly-base" points="0,-20 5.9,-6.2 19,-6.2 8.5,2.6 12.4,16 0,8 -12.4,16 -8.5,2.6 -19,-6.2 -5.9,-6.2"/>
+          </g>
         </defs>
 
         <g id="stamp-root" stroke="none" fill="#c81e24">
-          <!-- Outer & Inner Rings -->
-          <circle id="ring-outer" cx="300" cy="300" r="284" fill="none" stroke="#c81e24" stroke-width="4.5"/>
-          <circle id="ring-inner" cx="300" cy="300" r="204" fill="none" stroke="#c81e24" stroke-width="4.0"/>
+          <!-- Concentric Rings -->
+          <circle id="ring-outer" cx="300" cy="300" r="200" fill="none" stroke="#c81e24" stroke-width="4.2"/>
+          <circle id="ring-inner" cx="300" cy="300" r="148" fill="none" stroke="#c81e24" stroke-width="3.8"/>
 
-          <!-- Top Arc Text (Natural Spacing, No Stretching) -->
-          <text id="text-top" font-size="25.5" font-weight="bold"
+          <!-- Top Arc Text -->
+          <text id="text-top" font-size="27" font-weight="bold"
                 font-family="'Arial Narrow', Arial, Helvetica, sans-serif"
                 fill="#c81e24" text-anchor="middle">
             <textPath id="tp-top" href="#path-top" startOffset="50%" text-anchor="middle">DELHI SKILL AND ENTREPRENEURSHIP UNIVERSITY</textPath>
           </text>
 
-          <!-- Bottom Arc Text with inline Stars -->
-          <text id="text-bottom" font-size="25.5" font-weight="bold"
+          <!-- Bottom Arc Text -->
+          <text id="text-bottom" font-size="27" font-weight="bold"
                 font-family="'Arial Narrow', Arial, Helvetica, sans-serif"
                 fill="#c81e24" text-anchor="middle">
-            <textPath id="tp-bottom" href="#path-bottom" startOffset="50%" text-anchor="middle">★  EXAMINATION BRANCH  ★</textPath>
+            <textPath id="tp-bottom" href="#path-bottom" startOffset="50%" text-anchor="middle">EXAMINATION BRANCH</textPath>
           </text>
 
-          <!-- CENTER FULL LOGO IMAGE -->
-          <image id="logo-image" x="150" y="150" width="300" height="300"
-                 preserveAspectRatio="xMidYMid meet" style="display:none;"/>
+          <!-- Draggable Left Star -->
+          <g id="star-left" data-drag="left-star" style="cursor: grab;">
+            <use href="#star-shape" id="star-left-use"/>
+          </g>
+
+          <!-- Draggable Right Star -->
+          <g id="star-right" data-drag="right-star" style="cursor: grab;">
+            <use href="#star-shape" id="star-right-use"/>
+          </g>
+
+          <!-- Draggable Center Full Logo -->
+          <g id="logo-group" data-drag="logo" style="cursor: grab;">
+            <image id="logo-image" x="195" y="200" width="210" height="210"
+                   preserveAspectRatio="xMidYMid meet" style="display:none;"/>
+          </g>
         </g>
       </svg>
     </div>
 
-    <div class="hint-box">
-      💡 <b>टिप:</b> अब रंग गहरा लाल (<code>#c81e24</code>) है, अक्षरों में फालतू गैप नहीं है, और स्टार <code>★ EXAMINATION BRANCH ★</code> साथ में गोलाई पर लगे हैं। ऊपर अपना पूरा DSEU लोगो अपलोड करें और PNG डाउनलोड करें।
+    <div class="hint-box drag-hint">
+      💡 <b>टिप:</b> स्टार (<code>★</code>) और लोगो को सीधे माउस/उंगली से पकड़कर स्टाम्प पर कहीं भी <b>Drag</b> कर सकते हैं। सर्कल डिफ़ॉल्ट <b>40mm</b> (असली स्टाम्प साइज) पर सेट है।
     </div>
   </div>
 </div>
@@ -399,6 +510,8 @@
 <script>
   let rawLogoImg = null;
   let processedLogoDataUrl = null;
+
+  const CX = 300, CY = 300;
 
   function polarToCartesian(cx, cy, r, angleDeg) {
     const rad = (angleDeg * Math.PI) / 180;
@@ -452,12 +565,11 @@
 
     const removeWhite = document.getElementById('remove-white-bg').checked;
     const tintInk = document.getElementById('tint-logo-to-ink').checked;
-    const inkHex = document.getElementById('ink-color').value;
-    const inkRgb = hexToRgb(inkHex);
+    const inkRgb = hexToRgb(document.getElementById('ink-color').value);
 
     const maxDim = 900;
-    let w = rawLogoImg.naturalWidth || rawLogoImg.width;
-    let h = rawLogoImg.naturalHeight || rawLogoImg.height;
+    const w = rawLogoImg.naturalWidth || rawLogoImg.width;
+    const h = rawLogoImg.naturalHeight || rawLogoImg.height;
     const scale = Math.min(maxDim / w, maxDim / h, 1);
     const cw = Math.max(1, Math.round(w * scale));
     const ch = Math.max(1, Math.round(h * scale));
@@ -472,37 +584,35 @@
     const data = imgData.data;
 
     for (let i = 0; i < data.length; i += 4) {
-      const r = data[i];
-      const g = data[i + 1];
-      const b = data[i + 2];
-      const a = data[i + 3];
-
-      const isWhite = (r > 220 && g > 220 && b > 220);
+      const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+      const minC = Math.min(r, g, b);
+      const maxC = Math.max(r, g, b);
+      const isWhite = (r > 215 && g > 215 && b > 215);
 
       if (removeWhite && isWhite) {
         data[i + 3] = 0;
         continue;
       }
 
-      if (tintInk && a > 0 && !isWhite) {
-        // Detect redness/darkness of source logo to preserve solidity
-        const maxC = Math.max(r, g, b);
-        const minC = Math.min(r, g, b);
-        const saturation = maxC > 0 ? (maxC - minC) / maxC : 0;
-        const inkStrength = Math.min(1, Math.max(0.25, saturation * 1.15));
+      if (tintInk) {
+        // Clean anti-aliased alpha extraction from white bg
+        const alphaFromBg = removeWhite
+          ? Math.min(255, Math.max(0, (255 - minC) * 1.45))
+          : a;
         data[i] = inkRgb.r;
         data[i + 1] = inkRgb.g;
         data[i + 2] = inkRgb.b;
-        data[i + 3] = Math.round(a * inkStrength);
+        data[i + 3] = Math.round(Math.min(a, alphaFromBg));
       }
     }
 
     ctx.putImageData(imgData, 0, 0);
     processedLogoDataUrl = canvas.toDataURL('image/png');
 
-    imgEl.setAttribute('href', processedLogoDataUrl);
-    imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', processedLogoDataUrl);
-    imgEl.style.display = '';
+    const imgEl2 = document.getElementById('logo-image');
+    imgEl2.setAttribute('href', processedLogoDataUrl);
+    imgEl2.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', processedLogoDataUrl);
+    imgEl2.style.display = '';
     renderStamp();
   }
 
@@ -513,11 +623,19 @@
     document.getElementById('logo-image').style.display = 'none';
   }
 
+  function updateBgMode() {
+    const mode = document.getElementById('bg-mode').value;
+    const card = document.getElementById('canvas-card');
+    card.classList.remove('bg-checker', 'bg-paper');
+    if (mode === 'checker') card.classList.add('bg-checker');
+    if (mode === 'paper') card.classList.add('bg-paper');
+  }
+
   function renderStamp() {
     const color = document.getElementById('ink-color').value;
     const opacity = parseFloat(document.getElementById('ink-opacity').value);
+    const grain = parseInt(document.getElementById('grain-strength').value, 10);
 
-    const cx = 300, cy = 300;
     const rOuter = parseFloat(document.getElementById('r-outer').value);
     const rInner = parseFloat(document.getElementById('r-inner').value);
     const wOuter = parseFloat(document.getElementById('w-outer').value);
@@ -527,6 +645,12 @@
     const arcFamily = document.getElementById('arc-font-family').value;
     const arcWeight = document.getElementById('arc-font-weight').value;
     const arcLS = parseFloat(document.getElementById('arc-ls').value);
+    const topOffset = parseFloat(document.getElementById('top-offset').value);
+    const botOffset = parseFloat(document.getElementById('bottom-offset').value);
+    const topScaleX = parseFloat(document.getElementById('top-scale-x').value);
+
+    // Diameter label in mm (10 units = 1mm -> 2*rOuter / 10 mm)
+    document.getElementById('lbl-diam-mm').textContent = ((rOuter * 2) / 10).toFixed(1) + ' mm';
 
     // Rings
     const ringOuter = document.getElementById('ring-outer');
@@ -539,35 +663,35 @@
     ringInner.setAttribute('stroke', color);
     ringInner.setAttribute('stroke-width', wInner);
 
-    // Mid-band radius between inner & outer rings
     const rBandMid = (rOuter + rInner) / 2;
 
-    // Baseline offset so text sits centered inside the ring band
-    const baselineShift = arcSize * 0.35;
-    const rTopPath = rBandMid - baselineShift;
-    const rBotPath = rBandMid + baselineShift;
+    // Top path & bottom path radii
+    const baselineShift = arcSize * 0.34;
+    const rTopPath = Math.max(40, (rOuter + rInner) / 2 - baselineShift + topOffset);
+    const rBotPath = Math.max(40, (rOuter + rInner) / 2 + baselineShift + botOffset);
 
     const topSpan = parseFloat(document.getElementById('top-span').value);
     const botSpan = parseFloat(document.getElementById('bottom-span').value);
 
-    // Top arc: centered at 270° (12 o'clock), clockwise
+    // Top arc centered at 270° (12 o'clock), clockwise. Allows full 240° spread down both sides.
     const topStart = 270 - topSpan / 2;
     const topEnd = 270 + topSpan / 2;
-    document.getElementById('path-top').setAttribute('d', createArcPath(cx, cy, rTopPath, topStart, topEnd, true));
+    const dTop = createArcPath(CX, CY, rTopPath, topStart, topEnd, true);
+    document.getElementById('path-top').setAttribute('d', dTop);
 
-    // Bottom arc: centered at 90° (6 o'clock), counter-clockwise
+    // Bottom arc centered at 90° (6 o'clock), counter-clockwise
     const botStart = 90 + botSpan / 2;
     const botEnd = 90 - botSpan / 2;
-    document.getElementById('path-bottom').setAttribute('d', createArcPath(cx, cy, rBotPath, botStart, botEnd, false));
+    const dBot = createArcPath(CX, CY, rBotPath, botStart, botEnd, false);
+    document.getElementById('path-bottom').setAttribute('d', dBot);
 
-    // Texts (Natural Spacing — NO forced textLength stretching!)
+    // Text values
     const topVal = document.getElementById('txt-top').value;
-    const botValRaw = document.getElementById('txt-bottom').value;
-    const inlineStars = document.getElementById('inline-stars').checked;
-    const botVal = inlineStars ? `★  ${botValRaw}  ★` : botValRaw;
-
-    document.getElementById('tp-top').textContent = topVal;
-    document.getElementById('tp-bottom').textContent = botVal;
+    const botVal = document.getElementById('txt-bottom').value;
+    const tpTop = document.getElementById('tp-top');
+    const tpBot = document.getElementById('tp-bottom');
+    tpTop.textContent = topVal;
+    tpBot.textContent = botVal;
 
     [document.getElementById('text-top'), document.getElementById('text-bottom')].forEach(el => {
       el.setAttribute('font-size', arcSize);
@@ -577,62 +701,193 @@
       el.setAttribute('letter-spacing', arcLS);
     });
 
-    // Remove any forced textLength attribute so letters stay tight & natural
-    document.getElementById('tp-top').removeAttribute('textLength');
-    document.getElementById('tp-top').removeAttribute('lengthAdjust');
-    document.getElementById('tp-bottom').removeAttribute('textLength');
-    document.getElementById('tp-bottom').removeAttribute('lengthAdjust');
+    // Auto-fit top text to full arc length so DELHI...UNIVERSITY reaches down both sides
+    const topArcLen = (topSpan * Math.PI / 180) * rTopPath;
+    const botArcLen = (botSpan * Math.PI / 180) * rBotPath;
+
+    if (document.getElementById('top-autofit').checked) {
+      tpTop.setAttribute('textLength', (topArcLen * 0.98).toFixed(1));
+      tpTop.setAttribute('lengthAdjust', 'spacing');
+    } else {
+      tpTop.removeAttribute('textLength');
+      tpTop.removeAttribute('lengthAdjust');
+    }
+
+    if (document.getElementById('bot-autofit').checked) {
+      tpBot.setAttribute('textLength', (botArcLen * 0.96).toFixed(1));
+      tpBot.setAttribute('lengthAdjust', 'spacing');
+    } else {
+      tpBot.removeAttribute('textLength');
+      tpBot.removeAttribute('lengthAdjust');
+    }
+
+    // Optional horizontal stretch on top text group
+    document.getElementById('text-top').setAttribute('transform', `translate(${CX}, ${CY}) scale(${topScaleX}, 1) translate(${-CX}, ${-CY})`);
+
+    // Independent Free-Draggable Stars
+    const showStars = document.getElementById('show-stars').checked;
+    const starSize = parseFloat(document.getElementById('star-size').value);
+    const starScale = starSize / 20;
+    const leftAngle = parseFloat(document.getElementById('star-left-angle').value);
+    const leftRadius = parseFloat(document.getElementById('star-left-radius').value);
+    const rightAngle = parseFloat(document.getElementById('star-right-angle').value);
+    const rightRadius = parseFloat(document.getElementById('star-right-radius').value);
+
+    const starLeftG = document.getElementById('star-left');
+    const starRightG = document.getElementById('star-right');
+
+    if (showStars) {
+      starLeftG.style.display = '';
+      starRightG.style.display = '';
+
+      const lp = polarToCartesian(CX, CY, leftRadius, leftAngle);
+      const rp = polarToCartesian(CX, CY, rightRadius, rightAngle);
+
+      starLeftG.setAttribute('transform', `translate(${lp.x.toFixed(2)}, ${lp.y.toFixed(2)}) scale(${starScale.toFixed(3)})`);
+      starRightG.setAttribute('transform', `translate(${rp.x.toFixed(2)}, ${rp.y.toFixed(2)}) scale(${starScale.toFixed(3)})`);
+
+      document.getElementById('star-left-use').setAttribute('fill', color);
+      document.getElementById('star-right-use').setAttribute('fill', color);
+    } else {
+      starLeftG.style.display = 'none';
+      starRightG.style.display = 'none';
+    }
 
     // Center Uploaded Full Logo
-    const emblemScale = parseFloat(document.getElementById('emblem-scale').value);
-    const emblemX = parseFloat(document.getElementById('emblem-x').value);
-    const emblemY = parseFloat(document.getElementById('emblem-y').value);
+    const logoScale = parseFloat(document.getElementById('logo-scale').value);
+    const logoX = parseFloat(document.getElementById('logo-x').value);
+    const logoY = parseFloat(document.getElementById('logo-y').value);
     const imgEl = document.getElementById('logo-image');
 
     if (processedLogoDataUrl && rawLogoImg) {
       imgEl.style.display = '';
-      const boxW = 165 * emblemScale;
+      const baseW = 210 * logoScale;
       const ratio = (rawLogoImg.naturalHeight || rawLogoImg.height) / (rawLogoImg.naturalWidth || rawLogoImg.width);
-      const boxH = boxW * ratio;
-      imgEl.setAttribute('x', emblemX - boxW / 2);
-      imgEl.setAttribute('y', emblemY - boxH / 2);
-      imgEl.setAttribute('width', boxW);
-      imgEl.setAttribute('height', boxH);
+      const boxH = baseW * ratio;
+      imgEl.setAttribute('x', (logoX - baseW / 2).toFixed(1));
+      imgEl.setAttribute('y', (logoY - boxH / 2).toFixed(1));
+      imgEl.setAttribute('width', baseW.toFixed(1));
+      imgEl.setAttribute('height', boxH.toFixed(1));
     } else {
       imgEl.style.display = 'none';
     }
 
-    // Opacity
-    document.getElementById('stamp-root').setAttribute('opacity', opacity);
+    // Opacity & safe optional grain
+    const stampRoot = document.getElementById('stamp-root');
+    stampRoot.setAttribute('opacity', opacity);
+    if (grain > 0) {
+      stampRoot.setAttribute('filter', 'url(#safe-grain)');
+      const feComp = document.querySelector('#safe-grain feColorMatrix');
+      if (feComp) {
+        const floor = (1 - grain / 140).toFixed(2);
+        const slope = (grain / 100).toFixed(2);
+        feComp.setAttribute('values', `0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 ${slope} ${floor}`);
+      }
+    } else {
+      stampRoot.removeAttribute('filter');
+    }
 
-    // Labels
-    document.getElementById('lbl-arc-size').textContent = arcSize;
-    document.getElementById('lbl-arc-ls').textContent = arcLS;
-    document.getElementById('lbl-top-span').textContent = topSpan + '°';
-    document.getElementById('lbl-bot-span').textContent = botSpan + '°';
-    document.getElementById('lbl-r1').textContent = rOuter;
+    // Update labels
+    document.getElementById('lbl-logo-scale').textContent = logoScale.toFixed(2);
+    document.getElementById('lbl-logo-x').textContent = Math.round(logoX);
+    document.getElementById('lbl-logo-y').textContent = Math.round(logoY);
     document.getElementById('lbl-r2').textContent = rInner;
     document.getElementById('lbl-w1').textContent = wOuter;
     document.getElementById('lbl-w2').textContent = wInner;
-    document.getElementById('lbl-emblem-scale').textContent = emblemScale.toFixed(2);
-    document.getElementById('lbl-emblem-x').textContent = emblemX;
-    document.getElementById('lbl-emblem-y').textContent = emblemY;
+    document.getElementById('lbl-arc-size').textContent = arcSize;
+    document.getElementById('lbl-top-span').textContent = topSpan + '°';
+    document.getElementById('lbl-top-offset').textContent = topOffset;
+    document.getElementById('lbl-top-ls').textContent = arcLS;
+    document.getElementById('lbl-top-sx').textContent = topScaleX.toFixed(2);
+    document.getElementById('lbl-bot-span').textContent = botSpan + '°';
+    document.getElementById('lbl-bot-offset').textContent = botOffset;
+    document.getElementById('lbl-star-size').textContent = starSize;
+    document.getElementById('lbl-star-lang').textContent = leftAngle;
+    document.getElementById('lbl-star-lrad').textContent = leftRadius;
+    document.getElementById('lbl-star-rang').textContent = rightAngle;
+    document.getElementById('lbl-star-rrad').textContent = rightRadius;
     document.getElementById('lbl-opacity').textContent = opacity.toFixed(2);
+    document.getElementById('lbl-grain').textContent = grain;
   }
 
-  function toggleBg() {
-    document.getElementById('canvas-card').classList.toggle('checker');
+  /* =========================================================
+     DIRECT DRAG ON SVG CANVAS FOR STARS AND LOGO
+     ========================================================= */
+  let dragTarget = null;
+
+  function getSvgPoint(evt) {
+    const svg = document.getElementById('stamp-svg');
+    const pt = svg.createSVGPoint();
+    const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+    const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+    pt.x = clientX;
+    pt.y = clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
   }
 
+  function startDrag(e) {
+    const g = e.target.closest('[data-drag]');
+    if (!g) return;
+    e.preventDefault();
+    dragTarget = g.getAttribute('data-drag');
+  }
+
+  function moveDrag(e) {
+    if (!dragTarget) return;
+    e.preventDefault();
+    const p = getSvgPoint(e);
+    const dx = p.x - CX;
+    const dy = p.y - CY;
+
+    if (dragTarget === 'left-star') {
+      let angle = Math.atan2(dy, dx) * 180 / Math.PI;
+      if (angle < 0) angle += 360;
+      let radius = Math.hypot(dx, dy);
+      radius = Math.min(270, Math.max(60, radius));
+      document.getElementById('star-left-angle').value = Math.round(angle);
+      document.getElementById('star-left-radius').value = Math.round(radius);
+      renderStamp();
+    } else if (dragTarget === 'right-star') {
+      let angle = Math.atan2(dy, dx) * 180 / Math.PI;
+      if (angle < 0) angle += 360;
+      let radius = Math.hypot(dx, dy);
+      radius = Math.min(270, Math.max(60, radius));
+      document.getElementById('star-right-angle').value = Math.round(angle);
+      document.getElementById('star-right-radius').value = Math.round(radius);
+      renderStamp();
+    } else if (dragTarget === 'logo') {
+      const x = Math.min(420, Math.max(180, p.x));
+      const y = Math.min(420, Math.max(180, p.y));
+      document.getElementById('logo-x').value = Math.round(x);
+      document.getElementById('logo-y').value = Math.round(y);
+      renderStamp();
+    }
+  }
+
+  function endDrag() {
+    dragTarget = null;
+  }
+
+  const svgEl = document.getElementById('stamp-svg');
+  svgEl.addEventListener('mousedown', startDrag);
+  window.addEventListener('mousemove', moveDrag);
+  window.addEventListener('mouseup', endDrag);
+  svgEl.addEventListener('touchstart', startDrag, { passive: false });
+  window.addEventListener('touchmove', moveDrag, { passive: false });
+  window.addEventListener('touchend', endDrag);
+
+  /* =========================================================
+     EXPORT FUNCTIONS (Transparent PNG, White Paper PNG, SVG)
+     ========================================================= */
   function downloadSVG() {
-    const svgEl = document.getElementById('stamp-svg').cloneNode(true);
-    svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    svgEl.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
-    svgEl.setAttribute('width', '1600');
-    svgEl.setAttribute('height', '1600');
+    const clone = svgEl.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+    clone.setAttribute('width', '1200');
+    clone.setAttribute('height', '1200');
 
     const serializer = new XMLSerializer();
-    let source = serializer.serializeToString(svgEl);
+    const source = serializer.serializeToString(clone);
     const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -644,8 +899,7 @@
     URL.revokeObjectURL(url);
   }
 
-  function downloadPNG() {
-    const svgEl = document.getElementById('stamp-svg');
+  function renderExportCanvas(withWhitePaper, callback) {
     const serializer = new XMLSerializer();
     const svgString = serializer.serializeToString(svgEl);
 
@@ -655,56 +909,97 @@
 
     img.onload = function() {
       const canvas = document.createElement('canvas');
-      canvas.width = 1600;
-      canvas.height = 1600;
+      canvas.width = 1200;
+      canvas.height = 1200;
       const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (withWhitePaper) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       URL.revokeObjectURL(url);
+      callback(canvas);
+    };
 
+    img.src = url;
+  }
+
+  function downloadPNG() {
+    renderExportCanvas(false, function(canvas) {
       canvas.toBlob(function(blob) {
         const pngUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = pngUrl;
-        a.download = 'DSEU_Examination_Stamp_Transparent.png';
+        a.download = 'DSEU_Stamp_Transparent.png';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(pngUrl);
       }, 'image/png');
-    };
+    });
+  }
 
-    img.src = url;
+  function downloadPaperPNG() {
+    renderExportCanvas(true, function(canvas) {
+      canvas.toBlob(function(blob) {
+        const pngUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = 'DSEU_Stamp_WhitePaper.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(pngUrl);
+      }, 'image/png');
+    });
   }
 
   function resetDefaults() {
     document.getElementById('txt-top').value = 'DELHI SKILL AND ENTREPRENEURSHIP UNIVERSITY';
     document.getElementById('txt-bottom').value = 'EXAMINATION BRANCH';
 
-    document.getElementById('arc-font-size').value = 25.5;
+    document.getElementById('r-outer').value = 200;
+    document.getElementById('r-inner').value = 148;
+    document.getElementById('w-outer').value = 4.2;
+    document.getElementById('w-inner').value = 3.8;
+
+    document.getElementById('arc-font-size').value = 27;
     document.getElementById('arc-font-family').value = "'Arial Narrow', Arial, Helvetica, sans-serif";
     document.getElementById('arc-font-weight').value = 'bold';
-    document.getElementById('arc-ls').value = 1.0;
-    document.getElementById('top-span').value = 152;
-    document.getElementById('bottom-span').value = 74;
-    document.getElementById('inline-stars').checked = true;
+    document.getElementById('arc-ls').value = 0.5;
+    document.getElementById('top-span').value = 192;
+    document.getElementById('top-offset').value = 0;
+    document.getElementById('top-scale-x').value = 1.00;
+    document.getElementById('top-autofit').checked = true;
 
-    document.getElementById('r-outer').value = 284;
-    document.getElementById('r-inner').value = 204;
-    document.getElementById('w-outer').value = 4.5;
-    document.getElementById('w-inner').value = 4.0;
+    document.getElementById('bottom-span').value = 64;
+    document.getElementById('bottom-offset').value = 0;
+    document.getElementById('bot-autofit').checked = true;
 
-    document.getElementById('emblem-scale').value = 0.90;
-    document.getElementById('emblem-x').value = 300;
-    document.getElementById('emblem-y').value = 300;
+    document.getElementById('show-stars').checked = true;
+    document.getElementById('star-size').value = 19;
+    document.getElementById('star-left-angle').value = 142;
+    document.getElementById('star-left-radius').value = 174;
+    document.getElementById('star-right-angle').value = 38;
+    document.getElementById('star-right-radius').value = 174;
+
+    document.getElementById('logo-scale').value = 1.00;
+    document.getElementById('logo-x').value = 300;
+    document.getElementById('logo-y').value = 305;
 
     document.getElementById('ink-color').value = '#c81e24';
     document.getElementById('ink-opacity').value = 0.95;
+    document.getElementById('grain-strength').value = 0;
 
     processAndRenderLogo();
     renderStamp();
   }
 
+  updateBgMode();
   renderStamp();
 </script>
 
