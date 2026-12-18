@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSEU Examination Branch Stamp Maker (Fully Editable)</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, "Noto Sans Devanagari", sans-serif;
+    background: #1e293b;
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    background: #0f172a;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #334155;
+  }
+
+  .topbar h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: #e2e8f0;
+  }
+
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .btn:hover { background: #1d4ed8; }
+  .btn.green { background: #16a34a; }
+  .btn.green:hover { background: #15803d; }
+  .btn.orange { background: #d97706; }
+  .btn.orange:hover { background: #b45309; }
+  .btn.gray { background: #475569; }
+  .btn.gray:hover { background: #334155; }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 16px;
+    padding: 16px;
+    flex: 1;
+  }
+
+  @media (max-width: 900px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Control Panel */
+  .controls-panel {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 12px;
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+  }
+
+  .section {
+    border-bottom: 1px solid #334155;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+
+  .section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .section-title {
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #93c5fd;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 8px;
+  }
+
+  .field label {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .field input[type="text"],
+  .field select {
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #94a3b8;
+    padding: 5px 7px;
+    font-size: 12px;
+    border-radius: 3px;
+    width: 100%;
+    font-family: inherit;
+  }
+
+  .field input[type="color"] {
+    width: 100%;
+    height: 30px;
+    border: 1px solid #94a3b8;
+    padding: 1px;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .field input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+
+  /* Preview Area */
+  .preview-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #334155;
+    border-radius: 6px;
+    padding: 20px;
+    position: relative;
+    min-height: 500px;
+  }
+
+  .canvas-card {
+    width: 480px;
+    height: 480px;
+    max-width: 100%;
+    background-image:
+      linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+      linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+      linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .canvas-card.white-bg {
+    background: #ffffff !important;
+  }
+
+  #stamp-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hint-box {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: #e2e8f0;
+    background: rgba(15, 23, 42, 0.75);
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-align: center;
+    max-width: 520px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>🔴 DSEU Examination Branch Stamp Maker (Fully Editable + Equal Font/Size)</h1>
+  <div class="top-actions">
+    <button class="btn green" onclick="downloadPNG()">⬇ Download Transparent PNG (1200×1200)</button>
+    <button class="btn" onclick="downloadSVG()">⬇ Download SVG Vector</button>
+    <button class="btn orange" onclick="resetDefaults()">↺ Reset Default DSEU</button>
+    <button class="btn gray" onclick="toggleBg()">◐ White / Checker BG</button>
+  </div>
+</div>
+
+<div class="workspace">
+  <!-- LEFT CONTROLS -->
+  <div class="controls-panel">
+
+    <!-- 1. TEXTS -->
+    <div class="section">
+      <div class="section-title">1. गोल टेक्स्ट (Top & Bottom Arc Text)</div>
+      <div class="field">
+        <label>Top Text (ऊपर का नाम)</label>
+        <input type="text" id="txt-top" value="DELHI SKILL AND ENTREPRENEURSHIP UNIVERSITY" oninput="renderStamp()">
+      </div>
+      <div class="field">
+        <label>Bottom Text (नीचे का नाम)</label>
+        <input type="text" id="txt-bottom" value="EXAMINATION BRANCH" oninput="renderStamp()">
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Arc Font Size (px) <span id="lbl-arc-size">27</span></label>
+          <input type="range" id="arc-font-size" min="14" max="42" step="0.5" value="27" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Font Family (Arc)</label>
+          <select id="arc-font-family" onchange="renderStamp()">
+            <option value="Arial, Helvetica, sans-serif" selected>Arial / Helvetica</option>
+            <option value="'Trebuchet MS', Arial, sans-serif">Trebuchet MS</option>
+            <option value="'Montserrat', 'Segoe UI', Arial, sans-serif">Montserrat / Segoe</option>
+            <option value="Verdana, Geneva, sans-serif">Verdana</option>
+            <option value="'Franklin Gothic Medium', Arial, sans-serif">Franklin Gothic</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Arc Font Weight</label>
+          <select id="arc-font-weight" onchange="renderStamp()">
+            <option value="bold" selected>Bold (700)</option>
+            <option value="900">Extra Bold (900)</option>
+            <option value="600">Semi Bold (600)</option>
+            <option value="normal">Normal (400)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Letter Spacing (Arc)</label>
+          <input type="range" id="arc-letter-spacing" min="-2" max="8" step="0.2" value="0.6" oninput="renderStamp()">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Top Span (डिग्री) <span id="lbl-top-span">138°</span></label>
+          <input type="range" id="top-span" min="90" max="175" step="1" value="138" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Bottom Span (डिग्री) <span id="lbl-bot-span">96°</span></label>
+          <input type="range" id="bottom-span" min="50" max="150" step="1" value="96" oninput="renderStamp()">
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. RINGS & SIZING -->
+    <div class="section">
+      <div class="section-title">2. रिंग और गोलाई (Ring Sizing)</div>
+      <div class="row-2">
+        <div class="field">
+          <label>Outer Ring Radius <span id="lbl-r1">282</span></label>
+          <input type="range" id="r-outer" min="240" max="296" step="1" value="282" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Inner Ring Radius <span id="lbl-r2">215</span></label>
+          <input type="range" id="r-inner" min="160" max="250" step="1" value="215" oninput="renderStamp()">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Outer Line Thickness <span id="lbl-w1">5.5</span></label>
+          <input type="range" id="w-outer" min="1" max="12" step="0.5" value="5.5" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Inner Line Thickness <span id="lbl-w2">3.2</span></label>
+          <input type="range" id="w-inner" min="1" max="10" step="0.5" value="3.2" oninput="renderStamp()">
+        </div>
+      </div>
+      <div class="field">
+        <label>Text Band Position Adjust (ऊपर-नीचे शिफ्ट) <span id="lbl-band-shift">0</span></label>
+        <input type="range" id="band-shift" min="-12" max="12" step="0.5" value="0" oninput="renderStamp()">
+      </div>
+    </div>
+
+    <!-- 3. STARS -->
+    <div class="section">
+      <div class="section-title">3. दोनों स्टार (Left & Right Stars)</div>
+      <div class="row-2">
+        <div class="field">
+          <label>Star Size (px) <span id="lbl-star-size">20</span></label>
+          <input type="range" id="star-size" min="8" max="34" step="0.5" value="20" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Star Angle (बराबर दोनों तरफ) <span id="lbl-star-angle">29°</span></label>
+          <input type="range" id="star-angle" min="15" max="60" step="1" value="29" oninput="renderStamp()">
+        </div>
+      </div>
+      <div class="field">
+        <label><input type="checkbox" id="show-stars" checked onchange="renderStamp()"> दोनों स्टार दिखाएं (Show Stars)</label>
+      </div>
+    </div>
+
+    <!-- 4. CENTER EMBLEM (DSEU SWIRL) -->
+    <div class="section">
+      <div class="section-title">4. सेंटर ग्राफ़िक (DSEU Swirl Logo)</div>
+      <div class="row-3">
+        <div class="field">
+          <label>Scale <span id="lbl-emblem-scale">1.0</span></label>
+          <input type="range" id="emblem-scale" min="0.4" max="1.6" step="0.05" value="1.0" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Shift Y <span id="lbl-emblem-y">230</span></label>
+          <input type="range" id="emblem-y" min="160" max="275" step="1" value="230" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Shift X <span id="lbl-emblem-x">300</span></label>
+          <input type="range" id="emblem-x" min="260" max="340" step="1" value="300" oninput="renderStamp()">
+        </div>
+      </div>
+      <div class="field">
+        <label>या अपना सेंटर लोगो अपलोड करें (Optional)</label>
+        <input type="file" id="emblem-upload" accept="image/*" onchange="handleEmblemUpload(this)">
+      </div>
+      <button class="btn gray" style="padding:4px 8px;font-size:11px;" onclick="clearEmblemUpload()">Remove Uploaded Logo (वेक्टर वापस लाएं)</button>
+    </div>
+
+    <!-- 5. CENTER TEXT -->
+    <div class="section">
+      <div class="section-title">5. सेंटर टेक्स्ट (DSEU & Crafting Excellence)</div>
+      <div class="row-2">
+        <div class="field">
+          <label>Main Text</label>
+          <input type="text" id="txt-dseu" value="DSEU" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Main Font Size <span id="lbl-dseu-size">68</span></label>
+          <input type="range" id="dseu-size" min="30" max="95" step="1" value="68" oninput="renderStamp()">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Main Letter Spacing <span id="lbl-dseu-ls">4</span></label>
+          <input type="range" id="dseu-letter-spacing" min="0" max="18" step="0.5" value="4" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Main Y Position <span id="lbl-dseu-y">372</span></label>
+          <input type="range" id="dseu-y" min="330" max="420" step="1" value="372" oninput="renderStamp()">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Subtext (नीचे की लाइन)</label>
+          <input type="text" id="txt-sub" value="Crafting Excellence" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Subtext Font Size <span id="lbl-sub-size">22</span></label>
+          <input type="range" id="sub-size" min="12" max="34" step="0.5" value="22" oninput="renderStamp()">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Subtext Y Position <span id="lbl-sub-y">406</span></label>
+          <input type="range" id="sub-y" min="380" max="440" step="1" value="406" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Subtext Font Family</label>
+          <select id="sub-font-family" onchange="renderStamp()">
+            <option value="Georgia, 'Times New Roman', serif" selected>Georgia / Serif</option>
+            <option value="Arial, Helvetica, sans-serif">Arial / Sans</option>
+            <option value="'Trebuchet MS', Arial, sans-serif">Trebuchet MS</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. COLOR & INK EFFECT -->
+    <div class="section">
+      <div class="section-title">6. रंग और स्टाम्प टेक्सचर (Ink Color & Texture)</div>
+      <div class="row-2">
+        <div class="field">
+          <label>Ink Color</label>
+          <input type="color" id="ink-color" value="#a91d36" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Opacity <span id="lbl-opacity">0.94</span></label>
+          <input type="range" id="ink-opacity" min="0.3" max="1" step="0.02" value="0.94" oninput="renderStamp()">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label><input type="checkbox" id="ink-rough" checked onchange="renderStamp()"> रबर स्टाम्प दानेदार इफेक्ट (Ink Grain)</label>
+        </div>
+        <div class="field">
+          <label>Texture Strength <span id="lbl-rough">1.8</span></label>
+          <input type="range" id="rough-strength" min="0" max="4" step="0.2" value="1.8" oninput="renderStamp()">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT PREVIEW -->
+  <div class="preview-panel">
+    <div class="canvas-card" id="canvas-card">
+      <svg id="stamp-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+        <defs>
+          <!-- Ink Roughness Filter -->
+          <filter id="ink-filter" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" id="fe-noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+            <!-- Subtle ink speckle mask -->
+            <feColorMatrix in="noise" type="matrix"
+              values="1 0 0 0 0
+                      0 1 0 0 0
+                      0 0 1 0 0
+                      0 0 0 2.2 -0.65" result="grain"/>
+            <feComposite in="displaced" in2="grain" operator="in"/>
+          </filter>
+
+          <!-- Top Text Path -->
+          <path id="path-top" d=""/>
+          <!-- Bottom Text Path -->
+          <path id="path-bottom" d=""/>
+
+          <!-- Negative Cutout Mask for DSEU Vector Mark -->
+          <mask id="dseu-cutout-mask">
+            <rect x="-100" y="-100" width="200" height="200" fill="#ffffff"/>
+            <!-- Small white holes inside swirl -->
+            <circle cx="-26" cy="-10" r="4.2" fill="#000000"/>
+            <circle cx="-16" cy="12" r="3.5" fill="#000000"/>
+            <circle cx="14" cy="-26" r="4" fill="#000000"/>
+            <circle cx="0" cy="24" r="3.5" fill="#000000"/>
+          </mask>
+        </defs>
+
+        <!-- Main Stamp Group -->
+        <g id="stamp-root" stroke="none" fill="#a91d36">
+          <!-- Concentric Rings -->
+          <circle id="ring-outer" cx="300" cy="300" r="282" fill="none" stroke="#a91d36" stroke-width="5.5"/>
+          <circle id="ring-inner" cx="300" cy="300" r="215" fill="none" stroke="#a91d36" stroke-width="3.2"/>
+
+          <!-- Top Curved Text -->
+          <text id="text-top" font-size="27" font-weight="bold" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#a91d36">
+            <textPath id="tp-top" href="#path-top" startOffset="50%" text-anchor="middle">DELHI SKILL AND ENTREPRENEURSHIP UNIVERSITY</textPath>
+          </text>
+
+          <!-- Bottom Curved Text -->
+          <text id="text-bottom" font-size="27" font-weight="bold" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#a91d36">
+            <textPath id="tp-bottom" href="#path-bottom" startOffset="50%" text-anchor="middle">EXAMINATION BRANCH</textPath>
+          </text>
+
+          <!-- Left & Right Stars -->
+          <g id="star-left">
+            <polygon id="star-poly-left" points=""/>
+          </g>
+          <g id="star-right">
+            <polygon id="star-poly-right" points=""/>
+          </g>
+
+          <!-- Center Graphic Group (Built-in DSEU Swirl or Uploaded Image) -->
+          <g id="center-emblem-group">
+            <!-- Built-in DSEU Vector Swirl -->
+            <g id="dseu-vector-mark" transform="translate(300, 230) scale(1)">
+              <g mask="url(#dseu-cutout-mask)">
+                <!-- Outer C-like thick crescent curving around left/top/bottom -->
+                <path d="M 18,-56
+                         A 58,58 0 1,0 46,26
+                         A 43,43 0 1,1 12,-40
+                         Z" />
+                <!-- Inner curved swirl band -->
+                <path d="M -12,-36
+                         A 38,38 0 1,0 -10,40
+                         A 25,25 0 1,1 -4,-22
+                         Z" />
+                <!-- Center eye dot -->
+                <circle cx="-2" cy="2" r="11"/>
+                <!-- Bottom-right accent crescent -->
+                <path d="M 12,32
+                         A 44,44 0 0,0 52,10
+                         A 30,30 0 0,1 22,42
+                         Z"/>
+                <!-- Left small arc accent -->
+                <path d="M -50,-10 A 52,52 0 0,1 -32,-42 A 42,42 0 0,0 -40,-6 Z"/>
+              </g>
+              <!-- Separate solid dot at upper right -->
+              <circle cx="46" cy="-26" r="13"/>
+            </g>
+
+            <!-- Optional Uploaded Image -->
+            <image id="dseu-uploaded-image" x="220" y="150" width="160" height="160" preserveAspectRatio="xMidYMid meet" style="display:none;"/>
+          </g>
+
+          <!-- Center Main Text: DSEU -->
+          <text id="text-dseu" x="300" y="372" font-size="68" font-weight="900"
+                font-family="Arial Black, Arial, Helvetica, sans-serif"
+                text-anchor="middle" fill="#a91d36" letter-spacing="4">DSEU</text>
+
+          <!-- Center Subtext: Crafting Excellence -->
+          <text id="text-sub" x="300" y="406" font-size="22" font-weight="bold"
+                font-family="Georgia, 'Times New Roman', serif"
+                text-anchor="middle" fill="#a91d36">Crafting Excellence</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hint-box">
+      💡 <b>टिप:</b> ऊपर और नीचे के गोल टेक्स्ट का फॉन्ट साइज एक साथ बदलता है ताकि दोनों तरफ एकदम बराबर रहें। PNG डाउनलोड पारदर्शी (Transparent) बैकग्राउंड के साथ मिलेगा, जिसे सीधे मार्कशीट में स्टाम्प की जगह अपलोड कर सकते हैं।
+    </div>
+  </div>
+</div>
+
+<script>
+  let uploadedEmblemUrl = null;
+
+  function polarToCartesian(cx, cy, r, angleDeg) {
+    const rad = (angleDeg * Math.PI) / 180;
+    return {
+      x: cx + r * Math.cos(rad),
+      y: cy + r * Math.sin(rad)
+    };
+  }
+
+  function createArcPath(cx, cy, r, startAngle, endAngle, clockwise) {
+    const start = polarToCartesian(cx, cy, r, startAngle);
+    const end = polarToCartesian(cx, cy, r, endAngle);
+    const diff = Math.abs(endAngle - startAngle);
+    const largeArc = diff > 180 ? 1 : 0;
+    const sweep = clockwise ? 1 : 0;
+    return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} ${sweep} ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+  }
+
+  function makeStarPoints(cx, cy, spikes, outerR, innerR) {
+    let pts = [];
+    const step = Math.PI / spikes;
+    let rot = -Math.PI / 2;
+    for (let i = 0; i < spikes * 2; i++) {
+      const r = i % 2 === 0 ? outerR : innerR;
+      pts.push((cx + Math.cos(rot) * r).toFixed(2) + "," + (cy + Math.sin(rot) * r).toFixed(2));
+      rot += step;
+    }
+    return pts.join(" ");
+  }
+
+  function renderStamp() {
+    const color = document.getElementById('ink-color').value;
+    const opacity = parseFloat(document.getElementById('ink-opacity').value);
+    const roughOn = document.getElementById('ink-rough').checked;
+    const roughStrength = parseFloat(document.getElementById('rough-strength').value);
+
+    // Ring params
+    const cx = 300, cy = 300;
+    const rOuter = parseFloat(document.getElementById('r-outer').value);
+    const rInner = parseFloat(document.getElementById('r-inner').value);
+    const wOuter = parseFloat(document.getElementById('w-outer').value);
+    const wInner = parseFloat(document.getElementById('w-inner').value);
+    const bandShift = parseFloat(document.getElementById('band-shift').value);
+
+    // Update ring elements
+    const ringOuter = document.getElementById('ring-outer');
+    const ringInner = document.getElementById('ring-inner');
+    ringOuter.setAttribute('r', rOuter);
+    ringOuter.setAttribute('stroke', color);
+    ringOuter.setAttribute('stroke-width', wOuter);
+
+    ringInner.setAttribute('r', rInner);
+    ringInner.setAttribute('stroke', color);
+    ringInner.setAttribute('stroke-width', wInner);
+
+    // Text band radius = exact midpoint between inner & outer rings
+    const rBand = (rOuter + rInner) / 2 + bandShift;
+
+    // Arc spans
+    const topSpan = parseFloat(document.getElementById('top-span').value);
+    const botSpan = parseFloat(document.getElementById('bottom-span').value);
+
+    // Top arc: centered at 270° (12 o'clock), clockwise
+    const topStart = 270 - topSpan / 2;
+    const topEnd = 270 + topSpan / 2;
+    const pathTopD = createArcPath(cx, cy, rBand, topStart, topEnd, true);
+    document.getElementById('path-top').setAttribute('d', pathTopD);
+
+    // Bottom arc: centered at 90° (6 o'clock), counter-clockwise so text reads upright left-to-right
+    const botStart = 90 + botSpan / 2;
+    const botEnd = 90 - botSpan / 2;
+    const pathBottomD = createArcPath(cx, cy, rBand, botStart, botEnd, false);
+    document.getElementById('path-bottom').setAttribute('d', pathBottomD);
+
+    // Text properties
+    const txtTopVal = document.getElementById('txt-top').value;
+    const txtBotVal = document.getElementById('txt-bottom').value;
+    const arcSize = parseFloat(document.getElementById('arc-font-size').value);
+    const arcFamily = document.getElementById('arc-font-family').value;
+    const arcWeight = document.getElementById('arc-font-weight').value;
+    const arcLS = parseFloat(document.getElementById('arc-letter-spacing').value);
+
+    document.getElementById('tp-top').textContent = txtTopVal;
+    document.getElementById('tp-bottom').textContent = txtBotVal;
+
+    [document.getElementById('text-top'), document.getElementById('text-bottom')].forEach(el => {
+      el.setAttribute('font-size', arcSize);
+      el.setAttribute('font-family', arcFamily);
+      el.setAttribute('font-weight', arcWeight);
+      el.setAttribute('fill', color);
+      el.setAttribute('letter-spacing', arcLS);
+      el.setAttribute('dominant-baseline', 'central');
+    });
+
+    // Auto-fit exact arc length so both top and bottom text stretch evenly across their spans
+    const topArcLen = (topSpan * Math.PI / 180) * rBand;
+    const botArcLen = (botSpan * Math.PI / 180) * rBand;
+    const tpTop = document.getElementById('tp-top');
+    const tpBot = document.getElementById('tp-bottom');
+    tpTop.setAttribute('textLength', (topArcLen * 0.94).toFixed(1));
+    tpTop.setAttribute('lengthAdjust', 'spacing');
+    tpBot.setAttribute('textLength', (botArcLen * 0.90).toFixed(1));
+    tpBot.setAttribute('lengthAdjust', 'spacing');
+
+    // Stars
+    const showStars = document.getElementById('show-stars').checked;
+    const starSize = parseFloat(document.getElementById('star-size').value);
+    const starAngle = parseFloat(document.getElementById('star-angle').value);
+    const starLeftG = document.getElementById('star-left');
+    const starRightG = document.getElementById('star-right');
+
+    if (showStars) {
+      starLeftG.style.display = '';
+      starRightG.style.display = '';
+      const leftPos = polarToCartesian(cx, cy, rBand, 180 - starAngle);
+      const rightPos = polarToCartesian(cx, cy, rBand, starAngle);
+      document.getElementById('star-poly-left').setAttribute(
+        'points',
+        makeStarPoints(leftPos.x, leftPos.y, 5, starSize, starSize * 0.42)
+      );
+      document.getElementById('star-poly-right').setAttribute(
+        'points',
+        makeStarPoints(rightPos.x, rightPos.y, 5, starSize, starSize * 0.42)
+      );
+      document.getElementById('star-poly-left').setAttribute('fill', color);
+      document.getElementById('star-poly-right').setAttribute('fill', color);
+    } else {
+      starLeftG.style.display = 'none';
+      starRightG.style.display = 'none';
+    }
+
+    // Center Emblem
+    const emblemScale = parseFloat(document.getElementById('emblem-scale').value);
+    const emblemX = parseFloat(document.getElementById('emblem-x').value);
+    const emblemY = parseFloat(document.getElementById('emblem-y').value);
+
+    const vectorMark = document.getElementById('dseu-vector-mark');
+    const uploadedImg = document.getElementById('dseu-uploaded-image');
+
+    if (uploadedEmblemUrl) {
+      vectorMark.style.display = 'none';
+      uploadedImg.style.display = '';
+      const size = 150 * emblemScale;
+      uploadedImg.setAttribute('x', emblemX - size / 2);
+      uploadedImg.setAttribute('y', emblemY - size / 2);
+      uploadedImg.setAttribute('width', size);
+      uploadedImg.setAttribute('height', size);
+    } else {
+      vectorMark.style.display = '';
+      uploadedImg.style.display = 'none';
+      vectorMark.setAttribute('transform', `translate(${emblemX}, ${emblemY}) scale(${emblemScale})`);
+      vectorMark.setAttribute('fill', color);
+    }
+
+    // Center Texts
+    const dseuTextVal = document.getElementById('txt-dseu').value;
+    const dseuSize = parseFloat(document.getElementById('dseu-size').value);
+    const dseuLS = parseFloat(document.getElementById('dseu-letter-spacing').value);
+    const dseuY = parseFloat(document.getElementById('dseu-y').value);
+
+    const textDseu = document.getElementById('text-dseu');
+    textDseu.textContent = dseuTextVal;
+    textDseu.setAttribute('font-size', dseuSize);
+    textDseu.setAttribute('y', dseuY);
+    textDseu.setAttribute('letter-spacing', dseuLS);
+    textDseu.setAttribute('fill', color);
+
+    const subTextVal = document.getElementById('txt-sub').value;
+    const subSize = parseFloat(document.getElementById('sub-size').value);
+    const subY = parseFloat(document.getElementById('sub-y').value);
+    const subFamily = document.getElementById('sub-font-family').value;
+
+    const textSub = document.getElementById('text-sub');
+    textSub.textContent = subTextVal;
+    textSub.setAttribute('font-size', subSize);
+    textSub.setAttribute('y', subY);
+    textSub.setAttribute('font-family', subFamily);
+    textSub.setAttribute('fill', color);
+
+    // Root group filter, opacity, color
+    const stampRoot = document.getElementById('stamp-root');
+    stampRoot.setAttribute('opacity', opacity);
+    if (roughOn && roughStrength > 0) {
+      stampRoot.setAttribute('filter', 'url(#ink-filter)');
+      const disp = document.querySelector('#ink-filter feDisplacementMap');
+      if (disp) disp.setAttribute('scale', roughStrength);
+    } else {
+      stampRoot.removeAttribute('filter');
+    }
+
+    // Update numeric labels
+    document.getElementById('lbl-arc-size').textContent = arcSize;
+    document.getElementById('lbl-top-span').textContent = topSpan + '°';
+    document.getElementById('lbl-bot-span').textContent = botSpan + '°';
+    document.getElementById('lbl-r1').textContent = rOuter;
+    document.getElementById('lbl-r2').textContent = rInner;
+    document.getElementById('lbl-w1').textContent = wOuter;
+    document.getElementById('lbl-w2').textContent = wInner;
+    document.getElementById('lbl-band-shift').textContent = bandShift;
+    document.getElementById('lbl-star-size').textContent = starSize;
+    document.getElementById('lbl-star-angle').textContent = starAngle + '°';
+    document.getElementById('lbl-emblem-scale').textContent = emblemScale.toFixed(2);
+    document.getElementById('lbl-emblem-x').textContent = emblemX;
+    document.getElementById('lbl-emblem-y').textContent = emblemY;
+    document.getElementById('lbl-dseu-size').textContent = dseuSize;
+    document.getElementById('lbl-dseu-ls').textContent = dseuLS;
+    document.getElementById('lbl-dseu-y').textContent = dseuY;
+    document.getElementById('lbl-sub-size').textContent = subSize;
+    document.getElementById('lbl-sub-y').textContent = subY;
+    document.getElementById('lbl-opacity').textContent = opacity.toFixed(2);
+    document.getElementById('lbl-rough').textContent = roughStrength;
+  }
+
+  function handleEmblemUpload(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      uploadedEmblemUrl = e.target.result;
+      document.getElementById('dseu-uploaded-image').setAttribute('href', uploadedEmblemUrl);
+      renderStamp();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearEmblemUpload() {
+    uploadedEmblemUrl = null;
+    document.getElementById('emblem-upload').value = '';
+    renderStamp();
+  }
+
+  function toggleBg() {
+    document.getElementById('canvas-card').classList.toggle('white-bg');
+  }
+
+  function downloadSVG() {
+    const svgEl = document.getElementById('stamp-svg').cloneNode(true);
+    svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    svgEl.setAttribute('width', '1200');
+    svgEl.setAttribute('height', '1200');
+
+    const serializer = new XMLSerializer();
+    let source = serializer.serializeToString(svgEl);
+
+    if (!source.match(/^<svg[^>]+xmlns="http\:\/\/www\.w3\.org\/2000\/svg"/)) {
+      source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+    }
+
+    const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'DSEU_Examination_Stamp.svg';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function downloadPNG() {
+    const svgEl = document.getElementById('stamp-svg');
+    const serializer = new XMLSerializer();
+    const svgString = serializer.serializeToString(svgEl);
+
+    const img = new Image();
+    const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 1200;
+      const ctx = canvas.getContext('2d');
+      // Keep transparent background
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      URL.revokeObjectURL(url);
+
+      canvas.toBlob(function(blob) {
+        const pngUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = 'DSEU_Examination_Stamp_Transparent.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(pngUrl);
+      }, 'image/png');
+    };
+
+    img.src = url;
+  }
+
+  function resetDefaults() {
+    document.getElementById('txt-top').value = 'DELHI SKILL AND ENTREPRENEURSHIP UNIVERSITY';
+    document.getElementById('txt-bottom').value = 'EXAMINATION BRANCH';
+    document.getElementById('txt-dseu').value = 'DSEU';
+    document.getElementById('txt-sub').value = 'Crafting Excellence';
+
+    document.getElementById('arc-font-size').value = 27;
+    document.getElementById('arc-letter-spacing').value = 0.6;
+    document.getElementById('top-span').value = 138;
+    document.getElementById('bottom-span').value = 96;
+
+    document.getElementById('r-outer').value = 282;
+    document.getElementById('r-inner').value = 215;
+    document.getElementById('w-outer').value = 5.5;
+    document.getElementById('w-inner').value = 3.2;
+    document.getElementById('band-shift').value = 0;
+
+    document.getElementById('star-size').value = 20;
+    document.getElementById('star-angle').value = 29;
+    document.getElementById('show-stars').checked = true;
+
+    document.getElementById('emblem-scale').value = 1.0;
+    document.getElementById('emblem-x').value = 300;
+    document.getElementById('emblem-y').value = 230;
+    clearEmblemUpload();
+
+    document.getElementById('dseu-size').value = 68;
+    document.getElementById('dseu-letter-spacing').value = 4;
+    document.getElementById('dseu-y').value = 372;
+
+    document.getElementById('sub-size').value = 22;
+    document.getElementById('sub-y').value = 406;
+
+    document.getElementById('ink-color').value = '#a91d36';
+    document.getElementById('ink-opacity').value = 0.94;
+    document.getElementById('ink-rough').checked = true;
+    document.getElementById('rough-strength').value = 1.8;
+
+    renderStamp();
+  }
+
+  // Initial render
+  renderStamp();
+</script>
+
+</body>
+  </html>
