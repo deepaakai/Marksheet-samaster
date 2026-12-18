@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DSEU Examination Stamp Maker (Upload Full Logo – No Inner Text)</title>
+<title>DSEU Examination Stamp Maker (Exact Red & Tight Spacing)</title>
 <style>
   * { box-sizing: border-box; }
 
@@ -31,7 +31,7 @@
 
   .topbar h1 {
     margin: 0;
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: bold;
     color: #e2e8f0;
   }
@@ -211,11 +211,11 @@
 <body>
 
 <div class="topbar">
-  <h1>🔴 DSEU Examination Stamp Maker (Full Logo Upload Only)</h1>
+  <h1>🔴 DSEU Examination Stamp Maker (Deep Red + Tight Natural Text)</h1>
   <div class="top-actions">
     <button class="btn green" onclick="downloadPNG()">⬇ Download Transparent PNG (1600px)</button>
     <button class="btn" onclick="downloadSVG()">⬇ Download SVG</button>
-    <button class="btn orange" onclick="resetDefaults()">↺ Reset Default</button>
+    <button class="btn orange" onclick="resetDefaults()">↺ Reset Exact DSEU</button>
     <button class="btn gray" onclick="toggleBg()">◐ White / Checker BG</button>
   </div>
 </div>
@@ -233,29 +233,29 @@
       </div>
       <div class="field">
         <label>
-          <span><input type="checkbox" id="remove-white-bg" checked onchange="processAndRenderLogo()"> सफ़ेद बैकग्राउंड हटाएं (Auto Remove White BG)</span>
+          <span><input type="checkbox" id="remove-white-bg" checked onchange="processAndRenderLogo()"> सफ़ेद बैकग्राउंड हटाएं</span>
         </label>
       </div>
       <div class="field">
         <label>
-          <span><input type="checkbox" id="tint-logo-to-ink" checked onchange="processAndRenderLogo()"> लोगो को स्टाम्प के रंग में बदलें (Match Ink Color)</span>
+          <span><input type="checkbox" id="tint-logo-to-ink" checked onchange="processAndRenderLogo()"> लोगो को स्टाम्प के लाल रंग में बदलें</span>
         </label>
       </div>
       <div class="row-3">
         <div class="field">
-          <label>Size <span id="lbl-emblem-scale">1.0</span></label>
-          <input type="range" id="emblem-scale" min="0.35" max="1.8" step="0.02" value="1.0" oninput="renderStamp()">
+          <label>Logo Size <span id="lbl-emblem-scale">0.90</span></label>
+          <input type="range" id="emblem-scale" min="0.35" max="1.5" step="0.02" value="0.90" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Y Pos <span id="lbl-emblem-y">275</span></label>
-          <input type="range" id="emblem-y" min="150" max="390" step="1" value="275" oninput="renderStamp()">
+          <label>Y Pos <span id="lbl-emblem-y">300</span></label>
+          <input type="range" id="emblem-y" min="180" max="390" step="1" value="300" oninput="renderStamp()">
         </div>
         <div class="field">
           <label>X Pos <span id="lbl-emblem-x">300</span></label>
-          <input type="range" id="emblem-x" min="220" max="380" step="1" value="300" oninput="renderStamp()">
+          <input type="range" id="emblem-x" min="240" max="360" step="1" value="300" oninput="renderStamp()">
         </div>
       </div>
-      <button class="btn gray" style="padding:4px 8px;font-size:11px;" onclick="clearLogoUpload()">Remove Logo (लोगो हटाएं)</button>
+      <button class="btn gray" style="padding:4px 8px;font-size:11px;" onclick="clearLogoUpload()">Remove Logo</button>
     </div>
 
     <!-- 2. ARC TEXTS -->
@@ -266,36 +266,50 @@
         <input type="text" id="txt-top" value="DELHI SKILL AND ENTREPRENEURSHIP UNIVERSITY" oninput="renderStamp()">
       </div>
       <div class="field">
-        <label>Bottom Text</label>
+        <label>Bottom Text (स्टार अपने-आप साथ लगेंगे)</label>
         <input type="text" id="txt-bottom" value="EXAMINATION BRANCH" oninput="renderStamp()">
       </div>
       <div class="row-2">
         <div class="field">
-          <label>Arc Font Size <span id="lbl-arc-size">27.5</span></label>
-          <input type="range" id="arc-font-size" min="16" max="38" step="0.5" value="27.5" oninput="renderStamp()">
+          <label>Arc Font Size <span id="lbl-arc-size">25.5</span></label>
+          <input type="range" id="arc-font-size" min="16" max="36" step="0.5" value="25.5" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Arc Weight</label>
-          <select id="arc-font-weight" onchange="renderStamp()">
-            <option value="900" selected>Extra Bold (900)</option>
-            <option value="bold">Bold (700)</option>
-            <option value="600">Semi Bold (600)</option>
+          <label>Font Family</label>
+          <select id="arc-font-family" onchange="renderStamp()">
+            <option value="'Arial Narrow', Arial, Helvetica, sans-serif" selected>Arial Narrow / Bold</option>
+            <option value="Arial, Helvetica, sans-serif">Arial Standard</option>
+            <option value="'Trebuchet MS', Arial, sans-serif">Trebuchet MS</option>
+            <option value="'Calibri', Arial, sans-serif">Calibri</option>
           </select>
         </div>
       </div>
       <div class="row-2">
         <div class="field">
-          <label>Top Span (डिग्री) <span id="lbl-top-span">152°</span></label>
-          <input type="range" id="top-span" min="100" max="175" step="1" value="152" oninput="renderStamp()">
+          <label>Font Weight</label>
+          <select id="arc-font-weight" onchange="renderStamp()">
+            <option value="bold" selected>Bold (700)</option>
+            <option value="900">Extra Bold (900)</option>
+            <option value="600">Semi Bold (600)</option>
+          </select>
         </div>
         <div class="field">
-          <label>Bottom Span (डिग्री) <span id="lbl-bot-span">90°</span></label>
-          <input type="range" id="bottom-span" min="60" max="135" step="1" value="90" oninput="renderStamp()">
+          <label>Letter Spacing <span id="lbl-arc-ls">1.0</span></label>
+          <input type="range" id="arc-ls" min="-1" max="4" step="0.2" value="1.0" oninput="renderStamp()">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Top Span <span id="lbl-top-span">152°</span></label>
+          <input type="range" id="top-span" min="110" max="175" step="1" value="152" oninput="renderStamp()">
+        </div>
+        <div class="field">
+          <label>Bottom Span <span id="lbl-bot-span">74°</span></label>
+          <input type="range" id="bottom-span" min="50" max="120" step="1" value="74" oninput="renderStamp()">
         </div>
       </div>
       <div class="field">
-        <label>Letter Spacing (ऊपर-नीचे दोनों के लिए) <span id="lbl-arc-ls">0.5</span></label>
-        <input type="range" id="arc-ls" min="-1.5" max="5" step="0.1" value="0.5" oninput="renderStamp()">
+        <label><input type="checkbox" id="inline-stars" checked onchange="renderStamp()"> नीचे टेक्स्ट के साथ स्टार (★ EXAMINATION BRANCH ★) लगाएं</label>
       </div>
     </div>
 
@@ -304,55 +318,37 @@
       <div class="section-title">2. रिंग और गोलाई (Double Circle)</div>
       <div class="row-2">
         <div class="field">
-          <label>Outer Radius <span id="lbl-r1">282</span></label>
-          <input type="range" id="r-outer" min="250" max="292" step="1" value="282" oninput="renderStamp()">
+          <label>Outer Radius <span id="lbl-r1">284</span></label>
+          <input type="range" id="r-outer" min="250" max="292" step="1" value="284" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Inner Radius <span id="lbl-r2">214</span></label>
-          <input type="range" id="r-inner" min="170" max="248" step="1" value="214" oninput="renderStamp()">
+          <label>Inner Radius <span id="lbl-r2">204</span></label>
+          <input type="range" id="r-inner" min="165" max="245" step="1" value="204" oninput="renderStamp()">
         </div>
       </div>
       <div class="row-2">
         <div class="field">
           <label>Outer Thickness <span id="lbl-w1">4.5</span></label>
-          <input type="range" id="w-outer" min="1.5" max="10" step="0.5" value="4.5" oninput="renderStamp()">
+          <input type="range" id="w-outer" min="1.5" max="9" step="0.5" value="4.5" oninput="renderStamp()">
         </div>
         <div class="field">
           <label>Inner Thickness <span id="lbl-w2">4.0</span></label>
-          <input type="range" id="w-inner" min="1.5" max="10" step="0.5" value="4.0" oninput="renderStamp()">
+          <input type="range" id="w-inner" min="1.5" max="9" step="0.5" value="4.0" oninput="renderStamp()">
         </div>
       </div>
     </div>
 
-    <!-- 4. STARS -->
+    <!-- 4. COLOR -->
     <div class="section">
-      <div class="section-title">3. दोनों स्टार (★ Left & Right ★)</div>
+      <div class="section-title">3. स्टाम्प का गहरा लाल रंग (Ink Color)</div>
       <div class="row-2">
         <div class="field">
-          <label>Star Size <span id="lbl-star-size">19</span></label>
-          <input type="range" id="star-size" min="8" max="30" step="0.5" value="19" oninput="renderStamp()">
+          <label>Ink Red Color</label>
+          <input type="color" id="ink-color" value="#c81e24" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Star Angle <span id="lbl-star-angle">24°</span></label>
-          <input type="range" id="star-angle" min="12" max="50" step="1" value="24" oninput="renderStamp()">
-        </div>
-      </div>
-      <div class="field">
-        <label><input type="checkbox" id="show-stars" checked onchange="renderStamp()"> स्टार दिखाएं (Show Stars)</label>
-      </div>
-    </div>
-
-    <!-- 5. COLOR -->
-    <div class="section">
-      <div class="section-title">4. स्टाम्प का रंग (Ink Color)</div>
-      <div class="row-2">
-        <div class="field">
-          <label>Ink Color</label>
-          <input type="color" id="ink-color" value="#b81d4d" oninput="renderStamp()">
-        </div>
-        <div class="field">
-          <label>Opacity <span id="lbl-opacity">0.92</span></label>
-          <input type="range" id="ink-opacity" min="0.4" max="1" step="0.02" value="0.92" oninput="renderStamp()">
+          <label>Opacity <span id="lbl-opacity">0.95</span></label>
+          <input type="range" id="ink-opacity" min="0.5" max="1" step="0.02" value="0.95" oninput="renderStamp()">
         </div>
       </div>
     </div>
@@ -368,48 +364,40 @@
           <path id="path-bottom" d=""/>
         </defs>
 
-        <g id="stamp-root" stroke="none" fill="#b81d4d">
+        <g id="stamp-root" stroke="none" fill="#c81e24">
           <!-- Outer & Inner Rings -->
-          <circle id="ring-outer" cx="300" cy="300" r="282" fill="none" stroke="#b81d4d" stroke-width="4.5"/>
-          <circle id="ring-inner" cx="300" cy="300" r="214" fill="none" stroke="#b81d4d" stroke-width="4.0"/>
+          <circle id="ring-outer" cx="300" cy="300" r="284" fill="none" stroke="#c81e24" stroke-width="4.5"/>
+          <circle id="ring-inner" cx="300" cy="300" r="204" fill="none" stroke="#c81e24" stroke-width="4.0"/>
 
-          <!-- Top Arc Text -->
-          <text id="text-top" font-size="27.5" font-weight="900"
-                font-family="Arial, Helvetica, sans-serif"
-                fill="#b81d4d" text-anchor="middle">
+          <!-- Top Arc Text (Natural Spacing, No Stretching) -->
+          <text id="text-top" font-size="25.5" font-weight="bold"
+                font-family="'Arial Narrow', Arial, Helvetica, sans-serif"
+                fill="#c81e24" text-anchor="middle">
             <textPath id="tp-top" href="#path-top" startOffset="50%" text-anchor="middle">DELHI SKILL AND ENTREPRENEURSHIP UNIVERSITY</textPath>
           </text>
 
-          <!-- Bottom Arc Text -->
-          <text id="text-bottom" font-size="27.5" font-weight="900"
-                font-family="Arial, Helvetica, sans-serif"
-                fill="#b81d4d" text-anchor="middle">
-            <textPath id="tp-bottom" href="#path-bottom" startOffset="50%" text-anchor="middle">EXAMINATION BRANCH</textPath>
+          <!-- Bottom Arc Text with inline Stars -->
+          <text id="text-bottom" font-size="25.5" font-weight="bold"
+                font-family="'Arial Narrow', Arial, Helvetica, sans-serif"
+                fill="#c81e24" text-anchor="middle">
+            <textPath id="tp-bottom" href="#path-bottom" startOffset="50%" text-anchor="middle">★  EXAMINATION BRANCH  ★</textPath>
           </text>
 
-          <!-- Left & Right Stars -->
-          <g id="star-left">
-            <polygon id="star-poly-left" points=""/>
-          </g>
-          <g id="star-right">
-            <polygon id="star-poly-right" points=""/>
-          </g>
-
-          <!-- CENTER FULL LOGO IMAGE (No built-in swirl, no inner text) -->
-          <image id="logo-image" x="150" y="125" width="300" height="300"
+          <!-- CENTER FULL LOGO IMAGE -->
+          <image id="logo-image" x="150" y="150" width="300" height="300"
                  preserveAspectRatio="xMidYMid meet" style="display:none;"/>
         </g>
       </svg>
     </div>
 
     <div class="hint-box">
-      💡 <b>टिप:</b> ऊपर बाएँ कोने में अपना <b>पूरा DSEU लोगो</b> अपलोड करें। सफ़ेद बैकग्राउंड और रंग अपने-आप स्टाम्प से मैच हो जाएगा। फिर <b>Download Transparent PNG</b> दबाकर मार्कशीट में लगाएं।
+      💡 <b>टिप:</b> अब रंग गहरा लाल (<code>#c81e24</code>) है, अक्षरों में फालतू गैप नहीं है, और स्टार <code>★ EXAMINATION BRANCH ★</code> साथ में गोलाई पर लगे हैं। ऊपर अपना पूरा DSEU लोगो अपलोड करें और PNG डाउनलोड करें।
     </div>
   </div>
 </div>
 
 <script>
-  let rawLogoImg = null;         // Original uploaded Image object
+  let rawLogoImg = null;
   let processedLogoDataUrl = null;
 
   function polarToCartesian(cx, cy, r, angleDeg) {
@@ -427,18 +415,6 @@
     const largeArc = diff > 180 ? 1 : 0;
     const sweep = clockwise ? 1 : 0;
     return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} ${sweep} ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
-  }
-
-  function makeStarPoints(cx, cy, spikes, outerR, innerR) {
-    let pts = [];
-    const step = Math.PI / spikes;
-    let rot = -Math.PI / 2;
-    for (let i = 0; i < spikes * 2; i++) {
-      const r = i % 2 === 0 ? outerR : innerR;
-      pts.push((cx + Math.cos(rot) * r).toFixed(2) + "," + (cy + Math.sin(rot) * r).toFixed(2));
-      rot += step;
-    }
-    return pts.join(" ");
   }
 
   function hexToRgb(hex) {
@@ -479,7 +455,7 @@
     const inkHex = document.getElementById('ink-color').value;
     const inkRgb = hexToRgb(inkHex);
 
-    const maxDim = 800;
+    const maxDim = 900;
     let w = rawLogoImg.naturalWidth || rawLogoImg.width;
     let h = rawLogoImg.naturalHeight || rawLogoImg.height;
     const scale = Math.min(maxDim / w, maxDim / h, 1);
@@ -501,22 +477,23 @@
       const b = data[i + 2];
       const a = data[i + 3];
 
-      // Detect near-white / white background
-      const isWhite = (r > 225 && g > 225 && b > 225);
+      const isWhite = (r > 220 && g > 220 && b > 220);
 
       if (removeWhite && isWhite) {
-        data[i + 3] = 0; // Make transparent
+        data[i + 3] = 0;
         continue;
       }
 
       if (tintInk && a > 0 && !isWhite) {
-        // Preserve luminance/alpha darkness while applying stamp ink color
-        const darkness = 1 - ((r + g + b) / (3 * 255)); // 1 for dark, 0 for bright
-        const strength = Math.min(1, Math.max(0.35, darkness * 1.4));
+        // Detect redness/darkness of source logo to preserve solidity
+        const maxC = Math.max(r, g, b);
+        const minC = Math.min(r, g, b);
+        const saturation = maxC > 0 ? (maxC - minC) / maxC : 0;
+        const inkStrength = Math.min(1, Math.max(0.25, saturation * 1.15));
         data[i] = inkRgb.r;
         data[i + 1] = inkRgb.g;
         data[i + 2] = inkRgb.b;
-        data[i + 3] = Math.round(a * strength);
+        data[i + 3] = Math.round(a * inkStrength);
       }
     }
 
@@ -547,6 +524,7 @@
     const wInner = parseFloat(document.getElementById('w-inner').value);
 
     const arcSize = parseFloat(document.getElementById('arc-font-size').value);
+    const arcFamily = document.getElementById('arc-font-family').value;
     const arcWeight = document.getElementById('arc-font-weight').value;
     const arcLS = parseFloat(document.getElementById('arc-ls').value);
 
@@ -561,72 +539,51 @@
     ringInner.setAttribute('stroke', color);
     ringInner.setAttribute('stroke-width', wInner);
 
-    // Mid-band radius between rings
+    // Mid-band radius between inner & outer rings
     const rBandMid = (rOuter + rInner) / 2;
 
-    // Baseline offset so letters sit centered between rings
-    const baselineShift = arcSize * 0.33;
+    // Baseline offset so text sits centered inside the ring band
+    const baselineShift = arcSize * 0.35;
     const rTopPath = rBandMid - baselineShift;
     const rBotPath = rBandMid + baselineShift;
 
     const topSpan = parseFloat(document.getElementById('top-span').value);
     const botSpan = parseFloat(document.getElementById('bottom-span').value);
 
-    // Top arc: 12 o'clock (270°), clockwise
+    // Top arc: centered at 270° (12 o'clock), clockwise
     const topStart = 270 - topSpan / 2;
     const topEnd = 270 + topSpan / 2;
     document.getElementById('path-top').setAttribute('d', createArcPath(cx, cy, rTopPath, topStart, topEnd, true));
 
-    // Bottom arc: 6 o'clock (90°), counter-clockwise
+    // Bottom arc: centered at 90° (6 o'clock), counter-clockwise
     const botStart = 90 + botSpan / 2;
     const botEnd = 90 - botSpan / 2;
     document.getElementById('path-bottom').setAttribute('d', createArcPath(cx, cy, rBotPath, botStart, botEnd, false));
 
-    // Set Arc texts
-    document.getElementById('tp-top').textContent = document.getElementById('txt-top').value;
-    document.getElementById('tp-bottom').textContent = document.getElementById('txt-bottom').value;
+    // Texts (Natural Spacing — NO forced textLength stretching!)
+    const topVal = document.getElementById('txt-top').value;
+    const botValRaw = document.getElementById('txt-bottom').value;
+    const inlineStars = document.getElementById('inline-stars').checked;
+    const botVal = inlineStars ? `★  ${botValRaw}  ★` : botValRaw;
+
+    document.getElementById('tp-top').textContent = topVal;
+    document.getElementById('tp-bottom').textContent = botVal;
 
     [document.getElementById('text-top'), document.getElementById('text-bottom')].forEach(el => {
       el.setAttribute('font-size', arcSize);
+      el.setAttribute('font-family', arcFamily);
       el.setAttribute('font-weight', arcWeight);
       el.setAttribute('fill', color);
       el.setAttribute('letter-spacing', arcLS);
     });
 
-    // Natural spacing fit without squishing glyphs
-    const topArcLen = (topSpan * Math.PI / 180) * rTopPath;
-    const botArcLen = (botSpan * Math.PI / 180) * rBotPath;
-    const tpTop = document.getElementById('tp-top');
-    const tpBot = document.getElementById('tp-bottom');
+    // Remove any forced textLength attribute so letters stay tight & natural
+    document.getElementById('tp-top').removeAttribute('textLength');
+    document.getElementById('tp-top').removeAttribute('lengthAdjust');
+    document.getElementById('tp-bottom').removeAttribute('textLength');
+    document.getElementById('tp-bottom').removeAttribute('lengthAdjust');
 
-    tpTop.setAttribute('textLength', (topArcLen * 0.94).toFixed(1));
-    tpTop.setAttribute('lengthAdjust', 'spacing');
-
-    tpBot.setAttribute('textLength', (botArcLen * 0.82).toFixed(1));
-    tpBot.setAttribute('lengthAdjust', 'spacing');
-
-    // Stars
-    const showStars = document.getElementById('show-stars').checked;
-    const starSize = parseFloat(document.getElementById('star-size').value);
-    const starAngle = parseFloat(document.getElementById('star-angle').value);
-    const starLeftG = document.getElementById('star-left');
-    const starRightG = document.getElementById('star-right');
-
-    if (showStars) {
-      starLeftG.style.display = '';
-      starRightG.style.display = '';
-      const leftPos = polarToCartesian(cx, cy, rBandMid, 180 - starAngle);
-      const rightPos = polarToCartesian(cx, cy, rBandMid, starAngle);
-      document.getElementById('star-poly-left').setAttribute('points', makeStarPoints(leftPos.x, leftPos.y, 5, starSize, starSize * 0.42));
-      document.getElementById('star-poly-right').setAttribute('points', makeStarPoints(rightPos.x, rightPos.y, 5, starSize, starSize * 0.42));
-      document.getElementById('star-poly-left').setAttribute('fill', color);
-      document.getElementById('star-poly-right').setAttribute('fill', color);
-    } else {
-      starLeftG.style.display = 'none';
-      starRightG.style.display = 'none';
-    }
-
-    // Center Uploaded Full Logo Positioning
+    // Center Uploaded Full Logo
     const emblemScale = parseFloat(document.getElementById('emblem-scale').value);
     const emblemX = parseFloat(document.getElementById('emblem-x').value);
     const emblemY = parseFloat(document.getElementById('emblem-y').value);
@@ -634,8 +591,7 @@
 
     if (processedLogoDataUrl && rawLogoImg) {
       imgEl.style.display = '';
-      const boxW = 220 * emblemScale;
-      // Preserve aspect ratio of uploaded logo
+      const boxW = 165 * emblemScale;
       const ratio = (rawLogoImg.naturalHeight || rawLogoImg.height) / (rawLogoImg.naturalWidth || rawLogoImg.width);
       const boxH = boxW * ratio;
       imgEl.setAttribute('x', emblemX - boxW / 2);
@@ -658,8 +614,6 @@
     document.getElementById('lbl-r2').textContent = rInner;
     document.getElementById('lbl-w1').textContent = wOuter;
     document.getElementById('lbl-w2').textContent = wInner;
-    document.getElementById('lbl-star-size').textContent = starSize;
-    document.getElementById('lbl-star-angle').textContent = starAngle + '°';
     document.getElementById('lbl-emblem-scale').textContent = emblemScale.toFixed(2);
     document.getElementById('lbl-emblem-x').textContent = emblemX;
     document.getElementById('lbl-emblem-y').textContent = emblemY;
@@ -727,27 +681,25 @@
     document.getElementById('txt-top').value = 'DELHI SKILL AND ENTREPRENEURSHIP UNIVERSITY';
     document.getElementById('txt-bottom').value = 'EXAMINATION BRANCH';
 
-    document.getElementById('arc-font-size').value = 27.5;
-    document.getElementById('arc-font-weight').value = '900';
-    document.getElementById('arc-ls').value = 0.5;
+    document.getElementById('arc-font-size').value = 25.5;
+    document.getElementById('arc-font-family').value = "'Arial Narrow', Arial, Helvetica, sans-serif";
+    document.getElementById('arc-font-weight').value = 'bold';
+    document.getElementById('arc-ls').value = 1.0;
     document.getElementById('top-span').value = 152;
-    document.getElementById('bottom-span').value = 90;
+    document.getElementById('bottom-span').value = 74;
+    document.getElementById('inline-stars').checked = true;
 
-    document.getElementById('r-outer').value = 282;
-    document.getElementById('r-inner').value = 214;
+    document.getElementById('r-outer').value = 284;
+    document.getElementById('r-inner').value = 204;
     document.getElementById('w-outer').value = 4.5;
     document.getElementById('w-inner').value = 4.0;
 
-    document.getElementById('star-size').value = 19;
-    document.getElementById('star-angle').value = 24;
-    document.getElementById('show-stars').checked = true;
-
-    document.getElementById('emblem-scale').value = 1.0;
+    document.getElementById('emblem-scale').value = 0.90;
     document.getElementById('emblem-x').value = 300;
-    document.getElementById('emblem-y').value = 275;
+    document.getElementById('emblem-y').value = 300;
 
-    document.getElementById('ink-color').value = '#b81d4d';
-    document.getElementById('ink-opacity').value = 0.92;
+    document.getElementById('ink-color').value = '#c81e24';
+    document.getElementById('ink-opacity').value = 0.95;
 
     processAndRenderLogo();
     renderStamp();
