@@ -3,11 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DSEU Examination Branch Stamp Maker (Logo Blank – Upload Your Own)</title>
+<title>DSEU Examination Branch Stamp Maker (Crisp & Reference Match)</title>
 <style>
-  * {
-    box-sizing: border-box;
-  }
+  * { box-sizing: border-box; }
 
   body {
     margin: 0;
@@ -54,7 +52,6 @@
     border-radius: 4px;
     cursor: pointer;
   }
-
   .btn:hover { background: #1d4ed8; }
   .btn.green { background: #16a34a; }
   .btn.green:hover { background: #15803d; }
@@ -89,7 +86,6 @@
     padding-bottom: 10px;
     margin-bottom: 12px;
   }
-
   .section:last-child {
     border-bottom: none;
     margin-bottom: 0;
@@ -169,16 +165,9 @@
   }
 
   .canvas-card {
-    width: 480px;
-    height: 480px;
+    width: 500px;
+    height: 500px;
     max-width: 100%;
-    background-image:
-      linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
-      linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
-      linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
-    background-size: 20px 20px;
-    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
     background-color: #ffffff;
     border-radius: 8px;
     box-shadow: 0 6px 20px rgba(0,0,0,0.45);
@@ -188,14 +177,22 @@
     padding: 10px;
   }
 
-  .canvas-card.white-bg {
-    background: #ffffff !important;
+  .canvas-card.checker {
+    background-image:
+      linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+      linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+      linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    background-color: #ffffff;
   }
 
   #stamp-svg {
     width: 100%;
     height: 100%;
     display: block;
+    shape-rendering: geometricPrecision;
   }
 
   .hint-box {
@@ -206,18 +203,18 @@
     padding: 8px 12px;
     border-radius: 4px;
     text-align: center;
-    max-width: 520px;
+    max-width: 540px;
   }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <h1>🔴 DSEU Examination Branch Stamp Maker (Center Logo Blank – Upload Own Logo)</h1>
+  <h1>🔴 DSEU Examination Branch Stamp Maker (Crisp Solid Ink – Reference Match)</h1>
   <div class="top-actions">
-    <button class="btn green" onclick="downloadPNG()">⬇ Download Transparent PNG (1200×1200)</button>
-    <button class="btn" onclick="downloadSVG()">⬇ Download SVG Vector</button>
-    <button class="btn orange" onclick="resetDefaults()">↺ Reset Default</button>
+    <button class="btn green" onclick="downloadPNG()">⬇ Download Transparent PNG (1600px)</button>
+    <button class="btn" onclick="downloadSVG()">⬇ Download SVG</button>
+    <button class="btn orange" onclick="resetDefaults()">↺ Reset Default DSEU</button>
     <button class="btn gray" onclick="toggleBg()">◐ White / Checker BG</button>
   </div>
 </div>
@@ -226,128 +223,112 @@
   <!-- LEFT CONTROLS -->
   <div class="controls-panel">
 
-    <!-- 1. UPLOAD OWN LOGO -->
+    <!-- 1. CENTER LOGO UPLOAD -->
     <div class="section" style="background:#1e293b; padding:10px; border-radius:5px; border:1px solid #3b82f6;">
-      <div class="section-title" style="color:#60a5fa;">⭐ सेंटर लोगो यहाँ अपलोड करें (Your Own Logo)</div>
+      <div class="section-title" style="color:#60a5fa;">⭐ सेंटर लोगो (अपना लोगो अपलोड करें)</div>
       <div class="field">
         <label>अपनी लोगो इमेज चुनें (PNG/JPG)</label>
         <input type="file" id="emblem-upload" accept="image/*" onchange="handleEmblemUpload(this)">
       </div>
+      <div class="field">
+        <label>
+          <span><input type="checkbox" id="use-vector-logo" checked onchange="renderStamp()"> बिना अपलोड के अंदरूनी DSEU लोगो दिखाएं</span>
+        </label>
+      </div>
       <div class="row-3">
         <div class="field">
-          <label>Size (Scale) <span id="lbl-emblem-scale">1.0</span></label>
-          <input type="range" id="emblem-scale" min="0.3" max="2.0" step="0.02" value="0.95" oninput="renderStamp()">
+          <label>Size <span id="lbl-emblem-scale">1.0</span></label>
+          <input type="range" id="emblem-scale" min="0.4" max="1.8" step="0.02" value="1.0" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Shift Y <span id="lbl-emblem-y">225</span></label>
-          <input type="range" id="emblem-y" min="150" max="290" step="1" value="225" oninput="renderStamp()">
+          <label>Y Pos <span id="lbl-emblem-y">222</span></label>
+          <input type="range" id="emblem-y" min="140" max="290" step="1" value="222" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Shift X <span id="lbl-emblem-x">300</span></label>
-          <input type="range" id="emblem-x" min="250" max="350" step="1" value="300" oninput="renderStamp()">
+          <label>X Pos <span id="lbl-emblem-x">300</span></label>
+          <input type="range" id="emblem-x" min="240" max="360" step="1" value="300" oninput="renderStamp()">
         </div>
       </div>
-      <button class="btn gray" style="padding:4px 8px;font-size:11px;" onclick="clearEmblemUpload()">Remove Logo (लोगो हटाएं)</button>
+      <button class="btn gray" style="padding:4px 8px;font-size:11px;" onclick="clearEmblemUpload()">Remove Uploaded Logo</button>
     </div>
 
     <!-- 2. ARC TEXTS -->
     <div class="section">
-      <div class="section-title">1. गोल टेक्स्ट (Top & Bottom Arc Text)</div>
+      <div class="section-title">1. गोल टेक्स्ट (Top & Bottom Arc)</div>
       <div class="field">
-        <label>Top Text (ऊपर का नाम)</label>
+        <label>Top Text</label>
         <input type="text" id="txt-top" value="DELHI SKILL AND ENTREPRENEURSHIP UNIVERSITY" oninput="renderStamp()">
       </div>
       <div class="field">
-        <label>Bottom Text (नीचे का नाम)</label>
+        <label>Bottom Text</label>
         <input type="text" id="txt-bottom" value="EXAMINATION BRANCH" oninput="renderStamp()">
       </div>
       <div class="row-2">
         <div class="field">
-          <label>Arc Font Size <span id="lbl-arc-size">26.5</span></label>
-          <input type="range" id="arc-font-size" min="14" max="42" step="0.5" value="26.5" oninput="renderStamp()">
+          <label>Arc Font Size <span id="lbl-arc-size">30</span></label>
+          <input type="range" id="arc-font-size" min="16" max="40" step="0.5" value="30" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Font Family</label>
-          <select id="arc-font-family" onchange="renderStamp()">
-            <option value="Arial, Helvetica, sans-serif" selected>Arial / Helvetica</option>
-            <option value="'Trebuchet MS', Arial, sans-serif">Trebuchet MS</option>
-            <option value="'Segoe UI', Arial, sans-serif">Segoe UI</option>
-            <option value="Verdana, Geneva, sans-serif">Verdana</option>
-            <option value="'Franklin Gothic Medium', Arial, sans-serif">Franklin Gothic</option>
-          </select>
-        </div>
-      </div>
-      <div class="row-2">
-        <div class="field">
-          <label>Arc Font Weight</label>
+          <label>Arc Weight</label>
           <select id="arc-font-weight" onchange="renderStamp()">
-            <option value="bold" selected>Bold (700)</option>
-            <option value="900">Extra Bold (900)</option>
+            <option value="900" selected>Extra Bold (900)</option>
+            <option value="bold">Bold (700)</option>
             <option value="600">Semi Bold (600)</option>
-            <option value="normal">Normal (400)</option>
           </select>
-        </div>
-        <div class="field">
-          <label>Letter Spacing <span id="lbl-arc-ls">0.6</span></label>
-          <input type="range" id="arc-letter-spacing" min="-2" max="8" step="0.2" value="0.6" oninput="renderStamp()">
         </div>
       </div>
       <div class="row-2">
         <div class="field">
-          <label>Top Span <span id="lbl-top-span">148°</span></label>
-          <input type="range" id="top-span" min="90" max="175" step="1" value="148" oninput="renderStamp()">
+          <label>Top Span (डिग्री) <span id="lbl-top-span">142°</span></label>
+          <input type="range" id="top-span" min="100" max="170" step="1" value="142" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Bottom Span <span id="lbl-bot-span">108°</span></label>
-          <input type="range" id="bottom-span" min="50" max="150" step="1" value="108" oninput="renderStamp()">
+          <label>Bottom Span (डिग्री) <span id="lbl-bot-span">86°</span></label>
+          <input type="range" id="bottom-span" min="60" max="130" step="1" value="86" oninput="renderStamp()">
         </div>
       </div>
     </div>
 
-    <!-- 3. RINGS & SIZING -->
+    <!-- 3. RINGS -->
     <div class="section">
-      <div class="section-title">2. रिंग और गोलाई (Ring Sizing)</div>
+      <div class="section-title">2. रिंग और गोलाई (Double Circle)</div>
       <div class="row-2">
         <div class="field">
-          <label>Outer Ring Radius <span id="lbl-r1">282</span></label>
-          <input type="range" id="r-outer" min="240" max="296" step="1" value="282" oninput="renderStamp()">
+          <label>Outer Radius <span id="lbl-r1">282</span></label>
+          <input type="range" id="r-outer" min="250" max="292" step="1" value="282" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Inner Ring Radius <span id="lbl-r2">214</span></label>
-          <input type="range" id="r-inner" min="160" max="250" step="1" value="214" oninput="renderStamp()">
+          <label>Inner Radius <span id="lbl-r2">214</span></label>
+          <input type="range" id="r-inner" min="170" max="245" step="1" value="214" oninput="renderStamp()">
         </div>
       </div>
       <div class="row-2">
         <div class="field">
-          <label>Outer Line Thickness <span id="lbl-w1">5.5</span></label>
-          <input type="range" id="w-outer" min="1" max="12" step="0.5" value="5.5" oninput="renderStamp()">
+          <label>Outer Thickness <span id="lbl-w1">5.5</span></label>
+          <input type="range" id="w-outer" min="2" max="10" step="0.5" value="5.5" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Inner Line Thickness <span id="lbl-w2">3.2</span></label>
-          <input type="range" id="w-inner" min="1" max="10" step="0.5" value="3.2" oninput="renderStamp()">
+          <label>Inner Thickness <span id="lbl-w2">4.5</span></label>
+          <input type="range" id="w-inner" min="2" max="10" step="0.5" value="4.5" oninput="renderStamp()">
         </div>
-      </div>
-      <div class="field">
-        <label>Text Band Shift <span id="lbl-band-shift">0</span></label>
-        <input type="range" id="band-shift" min="-12" max="12" step="0.5" value="0" oninput="renderStamp()">
       </div>
     </div>
 
     <!-- 4. STARS -->
     <div class="section">
-      <div class="section-title">3. दोनों स्टार (Left & Right Stars)</div>
+      <div class="section-title">3. दोनों स्टार (★ Left & Right ★)</div>
       <div class="row-2">
         <div class="field">
-          <label>Star Size <span id="lbl-star-size">20</span></label>
-          <input type="range" id="star-size" min="8" max="34" step="0.5" value="20" oninput="renderStamp()">
+          <label>Star Size <span id="lbl-star-size">19</span></label>
+          <input type="range" id="star-size" min="8" max="32" step="0.5" value="19" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Star Angle (दोनों तरफ बराबर) <span id="lbl-star-angle">31°</span></label>
-          <input type="range" id="star-angle" min="15" max="60" step="1" value="31" oninput="renderStamp()">
+          <label>Star Angle <span id="lbl-star-angle">25°</span></label>
+          <input type="range" id="star-angle" min="12" max="55" step="1" value="25" oninput="renderStamp()">
         </div>
       </div>
       <div class="field">
-        <label><input type="checkbox" id="show-stars" checked onchange="renderStamp()"> दोनों स्टार दिखाएं (Show Stars)</label>
+        <label><input type="checkbox" id="show-stars" checked onchange="renderStamp()"> स्टार दिखाएं</label>
       </div>
     </div>
 
@@ -360,18 +341,18 @@
           <input type="text" id="txt-dseu" value="DSEU" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Main Font Size <span id="lbl-dseu-size">64</span></label>
-          <input type="range" id="dseu-size" min="30" max="95" step="1" value="64" oninput="renderStamp()">
+          <label>DSEU Size <span id="lbl-dseu-size">66</span></label>
+          <input type="range" id="dseu-size" min="30" max="90" step="1" value="66" oninput="renderStamp()">
         </div>
       </div>
       <div class="row-2">
         <div class="field">
-          <label>Main Letter Spacing <span id="lbl-dseu-ls">4</span></label>
-          <input type="range" id="dseu-letter-spacing" min="0" max="18" step="0.5" value="4" oninput="renderStamp()">
+          <label>DSEU Y Position <span id="lbl-dseu-y">360</span></label>
+          <input type="range" id="dseu-y" min="310" max="410" step="1" value="360" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Main Y Position <span id="lbl-dseu-y">372</span></label>
-          <input type="range" id="dseu-y" min="330" max="420" step="1" value="372" oninput="renderStamp()">
+          <label>DSEU Letter Spacing <span id="lbl-dseu-ls">5</span></label>
+          <input type="range" id="dseu-letter-spacing" min="0" max="16" step="0.5" value="5" oninput="renderStamp()">
         </div>
       </div>
 
@@ -381,46 +362,36 @@
           <input type="text" id="txt-sub" value="Crafting Excellence" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Subtext Font Size <span id="lbl-sub-size">21</span></label>
-          <input type="range" id="sub-size" min="12" max="34" step="0.5" value="21" oninput="renderStamp()">
+          <label>Subtext Size <span id="lbl-sub-size">21</span></label>
+          <input type="range" id="sub-size" min="12" max="32" step="0.5" value="21" oninput="renderStamp()">
         </div>
       </div>
       <div class="row-2">
         <div class="field">
-          <label>Subtext Y Position <span id="lbl-sub-y">406</span></label>
-          <input type="range" id="sub-y" min="380" max="440" step="1" value="406" oninput="renderStamp()">
+          <label>Subtext Y Position <span id="lbl-sub-y">388</span></label>
+          <input type="range" id="sub-y" min="350" max="430" step="1" value="388" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Subtext Font</label>
-          <select id="sub-font-family" onchange="renderStamp()">
-            <option value="Georgia, 'Times New Roman', serif" selected>Georgia / Serif</option>
-            <option value="Arial, Helvetica, sans-serif">Arial / Sans</option>
-            <option value="'Trebuchet MS', Arial, sans-serif">Trebuchet MS</option>
+          <label>Subtext Weight</label>
+          <select id="sub-weight" onchange="renderStamp()">
+            <option value="bold" selected>Bold</option>
+            <option value="normal">Regular</option>
           </select>
         </div>
       </div>
     </div>
 
-    <!-- 6. COLOR & TEXTURE -->
+    <!-- 6. COLOR -->
     <div class="section">
-      <div class="section-title">5. रंग और स्टाम्प टेक्सचर (Ink Color & Effect)</div>
+      <div class="section-title">5. रंग और गहराई (Ink Color & Opacity)</div>
       <div class="row-2">
         <div class="field">
           <label>Ink Color</label>
-          <input type="color" id="ink-color" value="#a91d36" oninput="renderStamp()">
+          <input type="color" id="ink-color" value="#b81d4d" oninput="renderStamp()">
         </div>
         <div class="field">
-          <label>Opacity <span id="lbl-opacity">0.94</span></label>
-          <input type="range" id="ink-opacity" min="0.3" max="1" step="0.02" value="0.94" oninput="renderStamp()">
-        </div>
-      </div>
-      <div class="row-2">
-        <div class="field">
-          <label><input type="checkbox" id="ink-rough" checked onchange="renderStamp()"> Ink Grain Effect</label>
-        </div>
-        <div class="field">
-          <label>Texture Strength <span id="lbl-rough">1.8</span></label>
-          <input type="range" id="rough-strength" min="0" max="4" step="0.2" value="1.8" oninput="renderStamp()">
+          <label>Opacity <span id="lbl-opacity">0.92</span></label>
+          <input type="range" id="ink-opacity" min="0.4" max="1" step="0.02" value="0.92" oninput="renderStamp()">
         </div>
       </div>
     </div>
@@ -432,33 +403,36 @@
     <div class="canvas-card" id="canvas-card">
       <svg id="stamp-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 600">
         <defs>
-          <filter id="ink-filter" x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" id="fe-noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
-            <feColorMatrix in="noise" type="matrix"
-              values="1 0 0 0 0
-                      0 1 0 0 0
-                      0 0 1 0 0
-                      0 0 0 2.2 -0.65" result="grain"/>
-            <feComposite in="displaced" in2="grain" operator="in"/>
-          </filter>
+          <!-- Pure clean mask for DSEU built-in mark (NO destructive filter) -->
+          <mask id="dseu-mask">
+            <rect x="-100" y="-100" width="200" height="200" fill="#ffffff"/>
+            <!-- Clean circular holes inside swirl -->
+            <circle cx="-24" cy="-10" r="4.8" fill="#000000"/>
+            <circle cx="-10" cy="14" r="4.2" fill="#000000"/>
+            <circle cx="16" cy="-22" r="4.2" fill="#000000"/>
+            <circle cx="2" cy="24" r="4.2" fill="#000000"/>
+          </mask>
 
           <path id="path-top" d=""/>
           <path id="path-bottom" d=""/>
         </defs>
 
-        <g id="stamp-root" stroke="none" fill="#a91d36">
-          <!-- Rings -->
-          <circle id="ring-outer" cx="300" cy="300" r="282" fill="none" stroke="#a91d36" stroke-width="5.5"/>
-          <circle id="ring-inner" cx="300" cy="300" r="214" fill="none" stroke="#a91d36" stroke-width="3.2"/>
+        <g id="stamp-root" stroke="none" fill="#b81d4d">
+          <!-- Outer & Inner Rings -->
+          <circle id="ring-outer" cx="300" cy="300" r="282" fill="none" stroke="#b81d4d" stroke-width="5.5"/>
+          <circle id="ring-inner" cx="300" cy="300" r="214" fill="none" stroke="#b81d4d" stroke-width="4.5"/>
 
           <!-- Top Arc Text -->
-          <text id="text-top" font-size="26.5" font-weight="bold" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#a91d36">
+          <text id="text-top" font-size="30" font-weight="900"
+                font-family="Arial, Helvetica, sans-serif"
+                fill="#b81d4d" text-anchor="middle">
             <textPath id="tp-top" href="#path-top" startOffset="50%" text-anchor="middle">DELHI SKILL AND ENTREPRENEURSHIP UNIVERSITY</textPath>
           </text>
 
           <!-- Bottom Arc Text -->
-          <text id="text-bottom" font-size="26.5" font-weight="bold" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#a91d36">
+          <text id="text-bottom" font-size="30" font-weight="900"
+                font-family="Arial, Helvetica, sans-serif"
+                fill="#b81d4d" text-anchor="middle">
             <textPath id="tp-bottom" href="#path-bottom" startOffset="50%" text-anchor="middle">EXAMINATION BRANCH</textPath>
           </text>
 
@@ -470,26 +444,53 @@
             <polygon id="star-poly-right" points=""/>
           </g>
 
-          <!-- CENTER LOGO AREA: BLANK BY DEFAULT, ONLY SHOWS UPLOADED IMAGE -->
+          <!-- Center Logo Area -->
           <g id="center-emblem-group">
-            <image id="dseu-uploaded-image" x="220" y="145" width="160" height="160" preserveAspectRatio="xMidYMid meet" style="display:none;"/>
+            <!-- Built-in Crisp DSEU Swirl Mark -->
+            <g id="dseu-vector-mark" transform="translate(300, 222) scale(1)">
+              <g mask="url(#dseu-mask)">
+                <!-- Thick outer C-spiral -->
+                <path d="M 18,-54
+                         A 56,56 0 1,0 44,28
+                         A 42,42 0 1,1 12,-40
+                         Z" />
+                <!-- Inner spiral band -->
+                <path d="M -10,-34
+                         A 36,36 0 1,0 -8,38
+                         A 24,24 0 1,1 -4,-20
+                         Z" />
+                <!-- Center solid eye -->
+                <circle cx="0" cy="2" r="11"/>
+                <!-- Lower-right hook -->
+                <path d="M 14,34
+                         A 42,42 0 0,0 52,12
+                         A 30,30 0 0,1 22,44
+                         Z"/>
+              </g>
+              <!-- Top-right solid dot -->
+              <circle cx="44" cy="-24" r="12.5"/>
+            </g>
+
+            <!-- User Uploaded Logo Image -->
+            <image id="dseu-uploaded-image" x="220" y="142" width="160" height="160"
+                   preserveAspectRatio="xMidYMid meet" style="display:none;"/>
           </g>
 
-          <!-- Center Main Text: DSEU -->
-          <text id="text-dseu" x="300" y="372" font-size="64" font-weight="900"
+          <!-- Main Text: DSEU -->
+          <text id="text-dseu" x="300" y="360" font-size="66" font-weight="900"
                 font-family="Arial Black, Arial, Helvetica, sans-serif"
-                text-anchor="middle" fill="#a91d36" letter-spacing="4">DSEU</text>
+                text-anchor="middle" fill="#b81d4d" letter-spacing="5">DSEU</text>
 
-          <!-- Center Subtext: Crafting Excellence -->
-          <text id="text-sub" x="300" y="406" font-size="21" font-weight="bold"
-                font-family="Georgia, 'Times New Roman', serif"
-                text-anchor="middle" fill="#a91d36">Crafting Excellence</text>
+          <!-- Subtext: Crafting Excellence -->
+          <text id="text-sub" x="300" y="388" font-size="21" font-weight="bold"
+                font-family="'Trebuchet MS', Georgia, Arial, sans-serif"
+                text-anchor="middle" fill="#b81d4d">Crafting Excellence</text>
         </g>
       </svg>
     </div>
 
     <div class="hint-box">
-      💡 <b>टिप:</b> बीच का लोगो खाली है—ऊपर बाएँ पैनल में <b>अपनी लोगो इमेज अपलोड करें</b> और स्लाइडर से साइज/पोजीशन सेट करके <b>Transparent PNG</b> डाउनलोड कर लें।
+      💡 <b>टिप:</b> अब कोई टूटा/धुंधला फिल्टर नहीं है—स्टाम्प एकदम शार्प और गहरा छपेगा। अपना लोगो ऊपर से अपलोड करें और <b>Download Transparent PNG</b> दबाकर सीधे मार्कशीट में लगाएं।
     </div>
   </div>
 </div>
@@ -529,16 +530,17 @@
   function renderStamp() {
     const color = document.getElementById('ink-color').value;
     const opacity = parseFloat(document.getElementById('ink-opacity').value);
-    const roughOn = document.getElementById('ink-rough').checked;
-    const roughStrength = parseFloat(document.getElementById('rough-strength').value);
 
     const cx = 300, cy = 300;
     const rOuter = parseFloat(document.getElementById('r-outer').value);
     const rInner = parseFloat(document.getElementById('r-inner').value);
     const wOuter = parseFloat(document.getElementById('w-outer').value);
     const wInner = parseFloat(document.getElementById('w-inner').value);
-    const bandShift = parseFloat(document.getElementById('band-shift').value);
 
+    const arcSize = parseFloat(document.getElementById('arc-font-size').value);
+    const arcWeight = document.getElementById('arc-font-weight').value;
+
+    // Rings
     const ringOuter = document.getElementById('ring-outer');
     const ringInner = document.getElementById('ring-inner');
     ringOuter.setAttribute('r', rOuter);
@@ -549,47 +551,52 @@
     ringInner.setAttribute('stroke', color);
     ringInner.setAttribute('stroke-width', wInner);
 
-    const rBand = (rOuter + rInner) / 2 + bandShift;
+    // Exact band centerline
+    const rBandMid = (rOuter + rInner) / 2;
+
+    // Baseline radii so letters sit perfectly centered between the two rings
+    const baselineShift = arcSize * 0.34;
+    const rTopPath = rBandMid - baselineShift;    // top text grows outward
+    const rBotPath = rBandMid + baselineShift;    // bottom text grows inward
 
     const topSpan = parseFloat(document.getElementById('top-span').value);
     const botSpan = parseFloat(document.getElementById('bottom-span').value);
 
+    // Top arc: 12 o'clock (270°), clockwise
     const topStart = 270 - topSpan / 2;
     const topEnd = 270 + topSpan / 2;
-    document.getElementById('path-top').setAttribute('d', createArcPath(cx, cy, rBand, topStart, topEnd, true));
+    document.getElementById('path-top').setAttribute('d', createArcPath(cx, cy, rTopPath, topStart, topEnd, true));
 
+    // Bottom arc: 6 o'clock (90°), counter-clockwise so text is upright left-to-right
     const botStart = 90 + botSpan / 2;
     const botEnd = 90 - botSpan / 2;
-    document.getElementById('path-bottom').setAttribute('d', createArcPath(cx, cy, rBand, botStart, botEnd, false));
+    document.getElementById('path-bottom').setAttribute('d', createArcPath(cx, cy, rBotPath, botStart, botEnd, false));
 
+    // Set Arc texts
     const txtTopVal = document.getElementById('txt-top').value;
     const txtBotVal = document.getElementById('txt-bottom').value;
-    const arcSize = parseFloat(document.getElementById('arc-font-size').value);
-    const arcFamily = document.getElementById('arc-font-family').value;
-    const arcWeight = document.getElementById('arc-font-weight').value;
-    const arcLS = parseFloat(document.getElementById('arc-letter-spacing').value);
-
     document.getElementById('tp-top').textContent = txtTopVal;
     document.getElementById('tp-bottom').textContent = txtBotVal;
 
     [document.getElementById('text-top'), document.getElementById('text-bottom')].forEach(el => {
       el.setAttribute('font-size', arcSize);
-      el.setAttribute('font-family', arcFamily);
       el.setAttribute('font-weight', arcWeight);
       el.setAttribute('fill', color);
-      el.setAttribute('letter-spacing', arcLS);
-      el.setAttribute('dominant-baseline', 'central');
     });
 
-    const topArcLen = (topSpan * Math.PI / 180) * rBand;
-    const botArcLen = (botSpan * Math.PI / 180) * rBand;
+    // Make text fill arc evenly like real stamp
+    const topArcLen = (topSpan * Math.PI / 180) * rTopPath;
+    const botArcLen = (botSpan * Math.PI / 180) * rBotPath;
     const tpTop = document.getElementById('tp-top');
     const tpBot = document.getElementById('tp-bottom');
-    tpTop.setAttribute('textLength', (topArcLen * 0.94).toFixed(1));
-    tpTop.setAttribute('lengthAdjust', 'spacing');
-    tpBot.setAttribute('textLength', (botArcLen * 0.90).toFixed(1));
-    tpBot.setAttribute('lengthAdjust', 'spacing');
 
+    tpTop.setAttribute('textLength', (topArcLen * 0.96).toFixed(1));
+    tpTop.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+
+    tpBot.setAttribute('textLength', (botArcLen * 0.88).toFixed(1));
+    tpBot.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+
+    // Stars
     const showStars = document.getElementById('show-stars').checked;
     const starSize = parseFloat(document.getElementById('star-size').value);
     const starAngle = parseFloat(document.getElementById('star-angle').value);
@@ -599,8 +606,8 @@
     if (showStars) {
       starLeftG.style.display = '';
       starRightG.style.display = '';
-      const leftPos = polarToCartesian(cx, cy, rBand, 180 - starAngle);
-      const rightPos = polarToCartesian(cx, cy, rBand, starAngle);
+      const leftPos = polarToCartesian(cx, cy, rBandMid, 180 - starAngle);
+      const rightPos = polarToCartesian(cx, cy, rBandMid, starAngle);
       document.getElementById('star-poly-left').setAttribute('points', makeStarPoints(leftPos.x, leftPos.y, 5, starSize, starSize * 0.42));
       document.getElementById('star-poly-right').setAttribute('points', makeStarPoints(rightPos.x, rightPos.y, 5, starSize, starSize * 0.42));
       document.getElementById('star-poly-left').setAttribute('fill', color);
@@ -610,23 +617,34 @@
       starRightG.style.display = 'none';
     }
 
-    // Center Uploaded Logo
+    // Center Logo (Uploaded vs Built-in)
     const emblemScale = parseFloat(document.getElementById('emblem-scale').value);
     const emblemX = parseFloat(document.getElementById('emblem-x').value);
     const emblemY = parseFloat(document.getElementById('emblem-y').value);
+    const vectorMark = document.getElementById('dseu-vector-mark');
     const uploadedImg = document.getElementById('dseu-uploaded-image');
+    const useVector = document.getElementById('use-vector-logo').checked;
 
     if (uploadedEmblemUrl) {
+      vectorMark.style.display = 'none';
       uploadedImg.style.display = '';
-      const size = 160 * emblemScale;
+      const size = 150 * emblemScale;
       uploadedImg.setAttribute('x', emblemX - size / 2);
       uploadedImg.setAttribute('y', emblemY - size / 2);
       uploadedImg.setAttribute('width', size);
       uploadedImg.setAttribute('height', size);
+    } else if (useVector) {
+      vectorMark.style.display = '';
+      uploadedImg.style.display = 'none';
+      vectorMark.setAttribute('transform', `translate(${emblemX}, ${emblemY}) scale(${emblemScale})`);
+      vectorMark.setAttribute('fill', color);
+      vectorMark.querySelectorAll('circle').forEach(c => c.setAttribute('fill', color));
     } else {
+      vectorMark.style.display = 'none';
       uploadedImg.style.display = 'none';
     }
 
+    // Center DSEU text
     const dseuTextVal = document.getElementById('txt-dseu').value;
     const dseuSize = parseFloat(document.getElementById('dseu-size').value);
     const dseuLS = parseFloat(document.getElementById('dseu-letter-spacing').value);
@@ -639,38 +657,30 @@
     textDseu.setAttribute('letter-spacing', dseuLS);
     textDseu.setAttribute('fill', color);
 
+    // Subtext
     const subTextVal = document.getElementById('txt-sub').value;
     const subSize = parseFloat(document.getElementById('sub-size').value);
     const subY = parseFloat(document.getElementById('sub-y').value);
-    const subFamily = document.getElementById('sub-font-family').value;
+    const subWeight = document.getElementById('sub-weight').value;
 
     const textSub = document.getElementById('text-sub');
     textSub.textContent = subTextVal;
     textSub.setAttribute('font-size', subSize);
     textSub.setAttribute('y', subY);
-    textSub.setAttribute('font-family', subFamily);
+    textSub.setAttribute('font-weight', subWeight);
     textSub.setAttribute('fill', color);
 
-    const stampRoot = document.getElementById('stamp-root');
-    stampRoot.setAttribute('opacity', opacity);
-    if (roughOn && roughStrength > 0) {
-      stampRoot.setAttribute('filter', 'url(#ink-filter)');
-      const disp = document.querySelector('#ink-filter feDisplacementMap');
-      if (disp) disp.setAttribute('scale', roughStrength);
-    } else {
-      stampRoot.removeAttribute('filter');
-    }
+    // Opacity
+    document.getElementById('stamp-root').setAttribute('opacity', opacity);
 
-    // Update labels
+    // Labels
     document.getElementById('lbl-arc-size').textContent = arcSize;
-    document.getElementById('lbl-arc-ls').textContent = arcLS;
     document.getElementById('lbl-top-span').textContent = topSpan + '°';
     document.getElementById('lbl-bot-span').textContent = botSpan + '°';
     document.getElementById('lbl-r1').textContent = rOuter;
     document.getElementById('lbl-r2').textContent = rInner;
     document.getElementById('lbl-w1').textContent = wOuter;
     document.getElementById('lbl-w2').textContent = wInner;
-    document.getElementById('lbl-band-shift').textContent = bandShift;
     document.getElementById('lbl-star-size').textContent = starSize;
     document.getElementById('lbl-star-angle').textContent = starAngle + '°';
     document.getElementById('lbl-emblem-scale').textContent = emblemScale.toFixed(2);
@@ -682,7 +692,6 @@
     document.getElementById('lbl-sub-size').textContent = subSize;
     document.getElementById('lbl-sub-y').textContent = subY;
     document.getElementById('lbl-opacity').textContent = opacity.toFixed(2);
-    document.getElementById('lbl-rough').textContent = roughStrength;
   }
 
   function handleEmblemUpload(input) {
@@ -706,15 +715,15 @@
   }
 
   function toggleBg() {
-    document.getElementById('canvas-card').classList.toggle('white-bg');
+    document.getElementById('canvas-card').classList.toggle('checker');
   }
 
   function downloadSVG() {
     const svgEl = document.getElementById('stamp-svg').cloneNode(true);
     svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
     svgEl.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
-    svgEl.setAttribute('width', '1200');
-    svgEl.setAttribute('height', '1200');
+    svgEl.setAttribute('width', '1600');
+    svgEl.setAttribute('height', '1600');
 
     const serializer = new XMLSerializer();
     let source = serializer.serializeToString(svgEl);
@@ -740,8 +749,8 @@
 
     img.onload = function() {
       const canvas = document.createElement('canvas');
-      canvas.width = 1200;
-      canvas.height = 1200;
+      canvas.width = 1600;
+      canvas.height = 1600;
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -768,37 +777,36 @@
     document.getElementById('txt-dseu').value = 'DSEU';
     document.getElementById('txt-sub').value = 'Crafting Excellence';
 
-    document.getElementById('arc-font-size').value = 26.5;
-    document.getElementById('arc-letter-spacing').value = 0.6;
-    document.getElementById('top-span').value = 148;
-    document.getElementById('bottom-span').value = 108;
+    document.getElementById('arc-font-size').value = 30;
+    document.getElementById('arc-font-weight').value = '900';
+    document.getElementById('top-span').value = 142;
+    document.getElementById('bottom-span').value = 86;
 
     document.getElementById('r-outer').value = 282;
     document.getElementById('r-inner').value = 214;
     document.getElementById('w-outer').value = 5.5;
-    document.getElementById('w-inner').value = 3.2;
-    document.getElementById('band-shift').value = 0;
+    document.getElementById('w-inner').value = 4.5;
 
-    document.getElementById('star-size').value = 20;
-    document.getElementById('star-angle').value = 31;
+    document.getElementById('star-size').value = 19;
+    document.getElementById('star-angle').value = 25;
     document.getElementById('show-stars').checked = true;
 
-    document.getElementById('emblem-scale').value = 0.95;
+    document.getElementById('emblem-scale').value = 1.0;
     document.getElementById('emblem-x').value = 300;
-    document.getElementById('emblem-y').value = 225;
+    document.getElementById('emblem-y').value = 222;
+    document.getElementById('use-vector-logo').checked = true;
     clearEmblemUpload();
 
-    document.getElementById('dseu-size').value = 64;
-    document.getElementById('dseu-letter-spacing').value = 4;
-    document.getElementById('dseu-y').value = 372;
+    document.getElementById('dseu-size').value = 66;
+    document.getElementById('dseu-letter-spacing').value = 5;
+    document.getElementById('dseu-y').value = 360;
 
     document.getElementById('sub-size').value = 21;
-    document.getElementById('sub-y').value = 406;
+    document.getElementById('sub-y').value = 388;
+    document.getElementById('sub-weight').value = 'bold';
 
-    document.getElementById('ink-color').value = '#a91d36';
-    document.getElementById('ink-opacity').value = 0.94;
-    document.getElementById('ink-rough').checked = true;
-    document.getElementById('rough-strength').value = 1.8;
+    document.getElementById('ink-color').value = '#b81d4d';
+    document.getElementById('ink-opacity').value = 0.92;
 
     renderStamp();
   }
