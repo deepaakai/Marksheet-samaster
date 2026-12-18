@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Semester Marks Card – Blank Template + Auto Match + Subject Drag-Drop</title>
+<title>Semester Marks Card – Blank Template (JSON Load on Upload)</title>
 <style>
   /* =========================================================
      A. PAGE SETUP (A4 Landscape, Physical mm Units)
@@ -24,7 +24,7 @@
     padding: 0;
     background-color: #e5e7eb;
     color: #111111;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, Helvetica, "Noto Sans Devanagari", sans-serif;
   }
 
   /* =========================================================
@@ -34,7 +34,7 @@
     background: #1f2937;
     color: #f3f4f6;
     padding: 10px 14px;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, Helvetica, "Noto Sans Devanagari", sans-serif;
     box-shadow: 0 2px 6px rgba(0,0,0,0.25);
   }
 
@@ -83,7 +83,6 @@
     border-radius: 3px;
   }
 
-  /* Semester Pills Bar */
   .semester-bar {
     display: flex;
     flex-wrap: wrap;
@@ -121,10 +120,11 @@
     background: #1e3a8a;
     border: 1px dashed #93c5fd;
     color: #dbeafe;
-    padding: 4px 10px;
+    padding: 5px 10px;
     font-size: 11px;
     border-radius: 3px;
     cursor: pointer;
+    font-weight: bold;
   }
 
   .drop-zone-json.dragover {
@@ -132,7 +132,12 @@
     border-color: #fff;
   }
 
-  /* Subject Bank Bar (Draggable Subjects) */
+  .semester-empty-msg {
+    color: #94a3b8;
+    font-size: 11px;
+    font-style: italic;
+  }
+
   .subject-bank-bar {
     background: #0f172a;
     border: 1px solid #334155;
@@ -173,23 +178,18 @@
     border-color: #93c5fd;
   }
 
-  .subject-chip:active {
-    cursor: grabbing;
-  }
-
   .subject-bank-empty {
     color: #94a3b8;
     font-size: 11px;
     font-style: italic;
   }
 
-  /* Demo Fields Grid */
   .demo-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 8px 12px;
     font-size: 12px;
-    max-height: 230px;
+    max-height: 250px;
     overflow-y: auto;
     padding-top: 6px;
     border-top: 1px solid #374151;
@@ -221,7 +221,7 @@
     border: 1px solid #9ca3af;
     padding: 4px 6px;
     font-size: 12px;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, Helvetica, "Noto Sans Devanagari", sans-serif;
     width: 100%;
   }
 
@@ -256,10 +256,9 @@
     color: #000;
     padding: 3px;
     font-size: 11px;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, Helvetica, "Noto Sans Devanagari", sans-serif;
   }
 
-  /* Row Drop Highlight */
   .row-drop-hover td {
     background-color: #dbeafe !important;
   }
@@ -301,7 +300,6 @@
     outline-offset: -4mm;
   }
 
-  /* Thin Black Outer Border */
   .outer-border {
     width: 100%;
     height: 100%;
@@ -313,7 +311,7 @@
   }
 
   /* =========================================================
-     B. HEADER (190 × 25 mm, Centered)
+     B. HEADER (190 × 25 mm, 4 Lines: English + Hindi)
      ========================================================= */
   .doc-header {
     width: 190mm;
@@ -325,7 +323,7 @@
     flex-shrink: 0;
   }
 
-  /* Left Logo Area: 33 × 25 mm, completely blank (image only) */
+  /* Logo area: full logo visible, NEVER cropped */
   .header-logo-area {
     width: 33mm;
     height: 25mm;
@@ -333,17 +331,18 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    padding: 1.2mm;
     flex-shrink: 0;
+    overflow: visible;
   }
 
   .header-logo-area img {
-    max-width: 100%;
-    max-height: 100%;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+    display: block;
   }
 
-  /* Right University Info Area: 157 × 25 mm */
   .header-info-area {
     width: 157mm;
     height: 25mm;
@@ -352,30 +351,40 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 1mm 3mm;
-    line-height: 1.25;
+    padding: 0.8mm 3mm;
     overflow: hidden;
   }
 
-  .uni-name {
-    font-size: 13.5pt;
+  .uni-name-en {
+    font-size: 11.5pt;
     font-weight: bold;
     color: #000000;
-    min-height: 4.8mm;
-  }
-
-  .uni-address {
-    font-size: 11pt;
-    font-weight: normal;
-    color: #111111;
+    line-height: 1.15;
     min-height: 4mm;
   }
 
-  .uni-subtitle {
+  .uni-name-hi {
     font-size: 11pt;
+    font-weight: bold;
+    color: #000000;
+    line-height: 1.2;
+    min-height: 4mm;
+  }
+
+  .uni-sub-en {
+    font-size: 9pt;
     font-weight: normal;
     color: #111111;
-    min-height: 4mm;
+    line-height: 1.15;
+    min-height: 3.2mm;
+  }
+
+  .uni-sub-hi {
+    font-size: 8.5pt;
+    font-weight: normal;
+    color: #111111;
+    line-height: 1.2;
+    min-height: 3.2mm;
   }
 
   /* =========================================================
@@ -386,22 +395,22 @@
     font-size: 13.5pt;
     font-weight: bold;
     color: #000000;
-    margin: 3.2mm 0 3.5mm 0;
+    margin: 3mm 0 3.2mm 0;
     letter-spacing: 0.2px;
     line-height: 1.2;
   }
 
   /* =========================================================
-     C. STUDENT INFORMATION (Regular, Blank Values)
+     C. STUDENT INFORMATION
      ========================================================= */
   .student-info {
     width: 100%;
     padding-left: 1.5mm;
-    margin-bottom: 2.2mm;
+    margin-bottom: 2mm;
     font-size: 10.5pt;
     font-weight: normal;
     color: #111111;
-    line-height: 1.55;
+    line-height: 1.52;
   }
 
   .student-row {
@@ -427,7 +436,7 @@
   }
 
   /* =========================================================
-     D. MARKS TABLE (Regular Table Text, Bold Headings, Thin Border)
+     D. MARKS TABLE
      ========================================================= */
   .marks-table {
     width: 100%;
@@ -480,7 +489,7 @@
   }
 
   /* =========================================================
-     E. SGPA (Below Table, Left)
+     E. SGPA
      ========================================================= */
   .sgpa-row {
     font-size: 11pt;
@@ -503,7 +512,7 @@
   }
 
   /* =========================================================
-     F. FOOTER (Signatures as Images + Blank Stamp Area)
+     F. FOOTER
      ========================================================= */
   .doc-footer {
     margin-top: auto;
@@ -532,7 +541,6 @@
     text-align: right;
   }
 
-  /* Handwritten Signature Image Slot (No font text) */
   .signature-slot {
     height: 9mm;
     width: 34mm;
@@ -540,7 +548,8 @@
     align-items: flex-end;
     justify-content: flex-start;
     margin-bottom: 0.5mm;
-    overflow: hidden;
+    padding: 0.4mm;
+    overflow: visible;
   }
 
   .footer-right .signature-slot {
@@ -550,10 +559,12 @@
   .signature-slot img {
     max-width: 100%;
     max-height: 100%;
+    width: auto;
+    height: auto;
     object-fit: contain;
+    display: block;
   }
 
-  /* Center Reserved Blank Stamp Area (Image only, no text) */
   .footer-center-stamp {
     width: 38mm;
     height: 24mm;
@@ -564,13 +575,17 @@
     left: 50%;
     bottom: 0;
     transform: translateX(-50%);
-    overflow: hidden;
+    padding: 0.5mm;
+    overflow: visible;
   }
 
   .footer-center-stamp img {
     max-width: 100%;
     max-height: 100%;
+    width: auto;
+    height: auto;
     object-fit: contain;
+    display: block;
   }
 
   .underline-text {
@@ -579,7 +594,7 @@
   }
 
   /* =========================================================
-     PRINT STYLES (Preserve exact A4 Landscape 297×210mm)
+     PRINT STYLES
      ========================================================= */
   @media print {
     html, body {
@@ -626,24 +641,25 @@
 <body>
 
 <!-- =========================================================
-     SEPARATE DEMO EDITING INTERFACE (Hidden during Print)
+     SEPARATE DEMO EDITING INTERFACE
      ========================================================= -->
 <div class="demo-interface">
   <div class="demo-header">
-    <div class="demo-title">Semester Marks Card – Demo Interface (Auto-Match + Drag &amp; Drop)</div>
+    <div class="demo-title">Semester Marks Card – JSON Load करने पर ही सेमेस्टर आएंगे</div>
     <div class="demo-actions">
       <select class="demo-select" id="semester-select" onchange="selectSemesterByNumber(this.value)">
-        <option value="blank">-- Blank Template --</option>
+        <option value="blank">-- JSON लोड नहीं है --</option>
       </select>
       <button class="demo-btn print" onclick="window.print()">Print / Save as PDF</button>
       <button class="demo-btn reset" onclick="resetToBlank()">Reset Blank</button>
     </div>
   </div>
 
-  <!-- Semester Pills (Click or Drag onto Card) + JSON Drop -->
   <div class="semester-bar">
-    <span style="color:#9ca3af;font-size:11px;">Semester Click / Drag करें:</span>
-    <div id="semester-pills" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+    <span style="color:#9ca3af;font-size:11px;">Semester:</span>
+    <div id="semester-pills" style="display:flex;flex-wrap:wrap;gap:6px;">
+      <span class="semester-empty-msg">पहले JSON फ़ाइल अपलोड करें...</span>
+    </div>
 
     <label class="drop-zone-json" id="json-drop-zone">
       📂 JSON Drag/Drop या क्लिक करें
@@ -651,30 +667,33 @@
     </label>
   </div>
 
-  <!-- Subject Bank (Draggable Subjects for Selected Semester) -->
   <div class="subject-bank-bar">
-    <div class="subject-bank-title" id="subject-bank-title">Subject Bank: -- (सेमेस्टर चुनें, फिर सब्जेक्ट को टेबल की किसी भी रो पर Drag करें या क्लिक करें)</div>
+    <div class="subject-bank-title" id="subject-bank-title">Subject Bank: -- (JSON अपलोड करने के बाद ही सब्जेक्ट उपलब्ध होंगे)</div>
     <div class="subject-bank-list" id="subject-bank-list">
-      <span class="subject-bank-empty">ऊपर से कोई सेमेस्टर सिलेक्ट करें...</span>
+      <span class="subject-bank-empty">पहले ऊपर दाईं तरफ JSON फ़ाइल अपलोड/Drop करें...</span>
     </div>
   </div>
 
   <div class="demo-grid">
-    <div class="demo-group-title">B. Header Fields &amp; Image Uploads (Logo / Stamp / Signatures)</div>
+    <div class="demo-group-title">B. Header 4 Lines (English + Hindi) &amp; Image Uploads</div>
     <div class="demo-field">
-      <label>University Name (Bold)</label>
-      <input type="text" id="in-uni-name" placeholder="" oninput="updateDoc()">
+      <label>Line 1: University Name (English – Bold)</label>
+      <input type="text" id="in-uni-name-en" placeholder="" oninput="updateDoc()">
     </div>
     <div class="demo-field">
-      <label>University Address / Subtitle 1</label>
-      <input type="text" id="in-uni-address" placeholder="" oninput="updateDoc()">
+      <label>Line 2: University Name (Hindi – Bold)</label>
+      <input type="text" id="in-uni-name-hi" placeholder="" oninput="updateDoc()">
     </div>
     <div class="demo-field">
-      <label>University Subtitle 2</label>
-      <input type="text" id="in-uni-subtitle" placeholder="" oninput="updateDoc()">
+      <label>Line 3: Subtitle / Address (English)</label>
+      <input type="text" id="in-uni-sub-en" placeholder="" oninput="updateDoc()">
     </div>
     <div class="demo-field">
-      <label>Upload Logo Image (Left 33×25mm)</label>
+      <label>Line 4: Subtitle / Address (Hindi)</label>
+      <input type="text" id="in-uni-sub-hi" placeholder="" oninput="updateDoc()">
+    </div>
+    <div class="demo-field">
+      <label>Upload Logo Image (पूरा लोगो फिट होगा, कटेगा नहीं)</label>
       <input type="file" id="in-logo" accept="image/*" onchange="loadImage(this, 'doc-logo')">
     </div>
     <div class="demo-field">
@@ -716,7 +735,7 @@
       <input type="text" id="in-sgpa" placeholder="" oninput="updateDoc()">
     </div>
 
-    <div class="demo-group-title">D. Marks Table (Code टाइप करते ही नाम ऑटो-मैच होगा; Row पर Subject Drag भी कर सकते हैं)</div>
+    <div class="demo-group-title">D. Marks Table (JSON लोड करने के बाद सेमेस्टर चुनें; Code टाइप करते ही नाम ऑटो-मैच होगा)</div>
     <div class="demo-table-inputs">
       <table>
         <thead>
@@ -743,13 +762,14 @@
     <div class="sheet" id="doc-sheet">
       <div class="outer-border">
 
-        <!-- B. HEADER (190 × 25 mm) -->
+        <!-- B. HEADER (190 × 25 mm, 4 Lines) -->
         <div class="doc-header">
           <div class="header-logo-area" id="doc-logo"></div>
           <div class="header-info-area">
-            <div class="uni-name" id="doc-uni-name"></div>
-            <div class="uni-address" id="doc-uni-address"></div>
-            <div class="uni-subtitle" id="doc-uni-subtitle"></div>
+            <div class="uni-name-en" id="doc-uni-name-en"></div>
+            <div class="uni-name-hi" id="doc-uni-name-hi"></div>
+            <div class="uni-sub-en" id="doc-uni-sub-en"></div>
+            <div class="uni-sub-hi" id="doc-uni-sub-hi"></div>
           </div>
         </div>
 
@@ -820,7 +840,6 @@
             <span class="underline-text">Assistant Registrar (Exam)</span>
           </div>
 
-          <!-- Center reserved blank stamp area -->
           <div class="footer-center-stamp" id="doc-stamp"></div>
 
           <div class="footer-right">
@@ -837,98 +856,16 @@
 
 <script>
   /* =========================================================
-     EMBEDDED SEMESTER DATA
+     NO EMBEDDED SEMESTER DATA — Loads ONLY from uploaded JSON
      ========================================================= */
-  let semesterData = {
-    "semesters": [
-      {
-        "semester": 1,
-        "subjects": [
-          { "subject_code": "EE-FC101", "subject_name": "Applied Mathematics - I" },
-          { "subject_code": "EE-FC102", "subject_name": "Basic Engineering Graphics" },
-          { "subject_code": "EE-FC103", "subject_name": "Basic Engineering Workshop Technology" },
-          { "subject_code": "EE-PC101", "subject_name": "Electrical Engineering Material" },
-          { "subject_code": "EE-HS101", "subject_name": "Face The World Skills - I" },
-          { "subject_code": "EE-HS102", "subject_name": "English Communication - I" },
-          { "subject_code": "EE-HS103", "subject_name": "Sports And Yoga" }
-        ]
-      },
-      {
-        "semester": 2,
-        "subjects": [
-          { "subject_code": "EE-FC203", "subject_name": "Elements Of Mechanical Engineering" },
-          { "subject_code": "EE-PC201", "subject_name": "Electrical Workshop - I" },
-          { "subject_code": "EE-PC202", "subject_name": "Electrical Engineering Drawing" },
-          { "subject_code": "EE-SI201", "subject_name": "Industry Visit/Field Visit/Seminar" },
-          { "subject_code": "FC-012", "subject_name": "Applied Mathematics II" },
-          { "subject_code": "FC-CH051", "subject_name": "Basic Sciences (Applied Chemistry)" },
-          { "subject_code": "FC-PH051", "subject_name": "Basic Sciences (Applied Physics)" },
-          { "subject_code": "FW-DP032", "subject_name": "Face The World Skills (Socio-Emotional Learning)" },
-          { "subject_code": "FW-DP072", "subject_name": "Face The World Skills (Financial Literacy)" },
-          { "subject_code": "HS-022", "subject_name": "English Communication II" }
-        ]
-      },
-      {
-        "semester": 3,
-        "subjects": [
-          { "subject_code": "EE-HS301", "subject_name": "Face The World - III" },
-          { "subject_code": "EE-HS302", "subject_name": "English Communication - III" },
-          { "subject_code": "EE-HS303", "subject_name": "Indian Constitution" },
-          { "subject_code": "EE-HS304", "subject_name": "Environmental Studies" },
-          { "subject_code": "EE-PC301", "subject_name": "Electrical Machines - I" },
-          { "subject_code": "EE-PC302", "subject_name": "Electrical And Electronic Measurement" },
-          { "subject_code": "EE-PC303", "subject_name": "Electrical Circuit" },
-          { "subject_code": "EE-PC304", "subject_name": "Electrical Workshop - II" }
-        ]
-      },
-      {
-        "semester": 4,
-        "subjects": [
-          { "subject_code": "EE-HS401", "subject_name": "Face The World - IV" },
-          { "subject_code": "EE-HS402", "subject_name": "English Communication - IV" },
-          { "subject_code": "EE-HS403", "subject_name": "Human Values" },
-          { "subject_code": "EE-PC401", "subject_name": "Electrical Machines - II" },
-          { "subject_code": "EE-PC402", "subject_name": "Electric Power Generation, Transmission And Distribution" },
-          { "subject_code": "EE-PC403", "subject_name": "Control System" },
-          { "subject_code": "EE-OE401", "subject_name": "MOOC (Programming)" },
-          { "subject_code": "EE-PE401", "subject_name": "Elective I" }
-        ]
-      },
-      {
-        "semester": 5,
-        "subjects": [
-          { "subject_code": "EE-HS501", "subject_name": "Face The World - V" },
-          { "subject_code": "EE-HS502", "subject_name": "English Communication - V" },
-          { "subject_code": "EE-PC501", "subject_name": "Non-Conventional Energy Sources" },
-          { "subject_code": "EE-PC502", "subject_name": "Digital Electronics And Microprocessor" },
-          { "subject_code": "EE-OE501", "subject_name": "MOOC" },
-          { "subject_code": "EE-PE501", "subject_name": "Elective II" },
-          { "subject_code": "EE-SI501", "subject_name": "Summer Training" }
-        ]
-      },
-      {
-        "semester": 6,
-        "subjects": [
-          { "subject_code": "EE-HS601", "subject_name": "Face The World - VI" },
-          { "subject_code": "EE-HS602", "subject_name": "English Communication - VI" },
-          { "subject_code": "EE-HS603", "subject_name": "Entrepreneurship And Start-Ups" },
-          { "subject_code": "EE-PC601", "subject_name": "Power System Protection" },
-          { "subject_code": "EE-PC602", "subject_name": "Industrial Instrumentation" },
-          { "subject_code": "EE-PE601", "subject_name": "Elective III" },
-          { "subject_code": "EE-PR601", "subject_name": "Major Project" }
-        ]
-      }
-    ]
-  };
+  let semesterData = { semesters: [] };
 
   const TOTAL_ROWS = 10;
   const demoTableBody = document.getElementById('demo-table-body');
   const docTableBody = document.getElementById('doc-table-body');
   let activeSemesterNum = null;
 
-  /* =========================================================
-     INITIALIZE 10 ROWS IN DEMO & DOCUMENT TABLE
-     ========================================================= */
+  /* Initialize 10 rows */
   for (let i = 1; i <= TOTAL_ROWS; i++) {
     const demoTr = document.createElement('tr');
     demoTr.dataset.row = i;
@@ -958,14 +895,22 @@
   }
 
   /* =========================================================
-     SEMESTER SELECTOR UI
+     BUILD SEMESTER UI ONLY AFTER JSON LOAD
      ========================================================= */
   function rebuildSemesterUI() {
     const select = document.getElementById('semester-select');
     const pillsContainer = document.getElementById('semester-pills');
+
+    if (!semesterData.semesters || semesterData.semesters.length === 0) {
+      select.innerHTML = `<option value="blank">-- JSON लोड नहीं है --</option>`;
+      pillsContainer.innerHTML = `<span class="semester-empty-msg">पहले JSON फ़ाइल अपलोड करें...</span>`;
+      return;
+    }
+
     select.innerHTML = `<option value="blank">-- Blank Template --</option>`;
     pillsContainer.innerHTML = '';
 
+    // Blank pill
     const blankPill = document.createElement('div');
     blankPill.className = 'semester-pill';
     blankPill.textContent = 'Blank';
@@ -1005,19 +950,24 @@
       }
     });
     const select = document.getElementById('semester-select');
-    select.value = activeSemesterNum === null ? 'blank' : String(activeSemesterNum);
+    if (semesterData.semesters.length > 0) {
+      select.value = activeSemesterNum === null ? 'blank' : String(activeSemesterNum);
+    }
   }
 
-  /* =========================================================
-     SUBJECT BANK (DRAGGABLE CHIPS FOR SELECTED SEMESTER)
-     ========================================================= */
   function updateSubjectBank() {
     const titleEl = document.getElementById('subject-bank-title');
     const listEl = document.getElementById('subject-bank-list');
     listEl.innerHTML = '';
 
+    if (!semesterData.semesters || semesterData.semesters.length === 0) {
+      titleEl.textContent = 'Subject Bank: -- (JSON अपलोड करने के बाद ही सब्जेक्ट उपलब्ध होंगे)';
+      listEl.innerHTML = `<span class="subject-bank-empty">पहले JSON फ़ाइल अपलोड/Drop करें...</span>`;
+      return;
+    }
+
     if (activeSemesterNum === null) {
-      titleEl.textContent = 'Subject Bank: -- (सेमेस्टर चुनें, फिर सब्जेक्ट को Drag/Click करें)';
+      titleEl.textContent = 'Subject Bank: -- (ऊपर से सेमेस्टर चुनें, फिर सब्जेक्ट को Drag/Click करें)';
       listEl.innerHTML = `<span class="subject-bank-empty">ऊपर से कोई सेमेस्टर सिलेक्ट करें...</span>`;
       return;
     }
@@ -1025,13 +975,12 @@
     const found = semesterData.semesters.find(s => Number(s.semester) === Number(activeSemesterNum));
     if (!found) return;
 
-    titleEl.textContent = `Subject Bank (Semester ${found.semester}): किसी भी सब्जेक्ट को टेबल की रो पर Drag करें या क्लिक करें`;
+    titleEl.textContent = `Subject Bank (Semester ${found.semester}): सब्जेक्ट को टेबल की रो पर Drag या Click करें`;
 
     found.subjects.forEach(sub => {
       const chip = document.createElement('div');
       chip.className = 'subject-chip';
       chip.textContent = `${sub.subject_code} – ${sub.subject_name}`;
-      chip.title = `Drag या Click करें: ${sub.subject_code} – ${sub.subject_name}`;
       chip.draggable = true;
 
       chip.ondragstart = (e) => {
@@ -1041,7 +990,6 @@
       };
 
       chip.onclick = () => {
-        // Click -> fill first row where code is empty, else row 1
         let targetRow = 1;
         for (let i = 1; i <= TOTAL_ROWS; i++) {
           if (!document.getElementById(`in-code-${i}`).value.trim()) {
@@ -1057,35 +1005,33 @@
   }
 
   /* =========================================================
-     AUTO-MATCH SUBJECT CODE -> SUBJECT NAME
+     AUTO-MATCH SUBJECT CODE
      ========================================================= */
   function handleCodeInput(row, val) {
     const code = val.trim();
     const nameInput = document.getElementById(`in-name-${row}`);
 
-    if (!code) {
-      nameInput.value = '';
+    if (!code || !semesterData.semesters.length) {
+      if (!code) nameInput.value = '';
       updateDoc();
       return;
     }
 
     let matched = null;
 
-    // 1. Primary match within selected semester
     if (activeSemesterNum !== null) {
       const semObj = semesterData.semesters.find(s => Number(s.semester) === Number(activeSemesterNum));
       if (semObj) {
         matched = semObj.subjects.find(
-          s => s.subject_code.trim().toUpperCase() === code.toUpperCase()
+          s => String(s.subject_code).trim().toUpperCase() === code.toUpperCase()
         );
       }
     }
 
-    // 2. Fallback match across all semesters if not found in selected semester
     if (!matched) {
       for (const sem of semesterData.semesters) {
         const m = sem.subjects.find(
-          s => s.subject_code.trim().toUpperCase() === code.toUpperCase()
+          s => String(s.subject_code).trim().toUpperCase() === code.toUpperCase()
         );
         if (m) {
           matched = m;
@@ -1101,9 +1047,6 @@
     updateDoc();
   }
 
-  /* =========================================================
-     FILL ROW WITH SUBJECT (Drag / Click)
-     ========================================================= */
   function fillRowWithSubject(rowIndex, code, name) {
     if (rowIndex < 1 || rowIndex > TOTAL_ROWS) return;
     document.getElementById(`in-code-${rowIndex}`).value = code || '';
@@ -1111,24 +1054,30 @@
     updateDoc();
   }
 
-  /* =========================================================
-     ROW DROP HANDLERS FOR SUBJECT DRAG & DROP
-     ========================================================= */
   function attachRowDropHandlers(rowEl, rowIndex) {
     rowEl.addEventListener('dragover', (e) => {
       const types = Array.from(e.dataTransfer.types || []);
-      if (types.includes('text/plain')) {
+      if (types.includes('text/plain') || types.includes('Files')) {
         e.preventDefault();
         e.stopPropagation();
         rowEl.classList.add('row-drop-hover');
       }
     });
 
-    rowEl.addEventListener('dragleave', (e) => {
+    rowEl.addEventListener('dragleave', () => {
       rowEl.classList.remove('row-drop-hover');
     });
 
     rowEl.addEventListener('drop', (e) => {
+      // If JSON file dropped on row, load JSON
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        e.preventDefault();
+        e.stopPropagation();
+        rowEl.classList.remove('row-drop-hover');
+        handleJsonFile(e.dataTransfer.files[0]);
+        return;
+      }
+
       const data = e.dataTransfer.getData('text/plain') || '';
       if (data.startsWith('SUBJECT::')) {
         e.preventDefault();
@@ -1147,6 +1096,13 @@
      SELECT SEMESTER
      ========================================================= */
   function selectSemesterByNumber(semVal) {
+    if (!semesterData.semesters || semesterData.semesters.length === 0) {
+      activeSemesterNum = null;
+      highlightActiveSemesterPill();
+      updateSubjectBank();
+      return;
+    }
+
     if (semVal === 'blank' || semVal === null) {
       activeSemesterNum = null;
       for (let i = 1; i <= TOTAL_ROWS; i++) {
@@ -1172,7 +1128,6 @@
     document.getElementById('in-semester').value = String(num);
     document.getElementById('in-title').value = `SEMESTER ${num} MARKS CARD`;
 
-    // Clear all rows first
     for (let i = 1; i <= TOTAL_ROWS; i++) {
       document.getElementById(`in-code-${i}`).value = '';
       document.getElementById(`in-name-${i}`).value = '';
@@ -1181,7 +1136,6 @@
       document.getElementById(`in-gl-${i}`).value = '';
     }
 
-    // Auto-populate subjects of selected semester
     found.subjects.forEach((sub, idx) => {
       const rowNo = idx + 1;
       if (rowNo <= TOTAL_ROWS) {
@@ -1200,9 +1154,11 @@
      ========================================================= */
   function updateDoc(recalcSGPA = false) {
     document.getElementById('doc-title').textContent = document.getElementById('in-title').value;
-    document.getElementById('doc-uni-name').textContent = document.getElementById('in-uni-name').value;
-    document.getElementById('doc-uni-address').textContent = document.getElementById('in-uni-address').value;
-    document.getElementById('doc-uni-subtitle').textContent = document.getElementById('in-uni-subtitle').value;
+
+    document.getElementById('doc-uni-name-en').textContent = document.getElementById('in-uni-name-en').value;
+    document.getElementById('doc-uni-name-hi').textContent = document.getElementById('in-uni-name-hi').value;
+    document.getElementById('doc-uni-sub-en').textContent = document.getElementById('in-uni-sub-en').value;
+    document.getElementById('doc-uni-sub-hi').textContent = document.getElementById('in-uni-sub-hi').value;
 
     document.getElementById('doc-name').textContent = document.getElementById('in-name').value;
     document.getElementById('doc-roll').textContent = document.getElementById('in-roll').value;
@@ -1237,7 +1193,7 @@
   }
 
   /* =========================================================
-     IMAGE UPLOAD (Logo / Stamp / Signatures)
+     IMAGE UPLOAD (No Cropping: contain)
      ========================================================= */
   function loadImage(fileInput, targetId) {
     const file = fileInput.files[0];
@@ -1254,7 +1210,7 @@
   }
 
   /* =========================================================
-     JSON DRAG-DROP / FILE UPLOAD HANDLER
+     JSON FILE HANDLER (Only way to load semesters)
      ========================================================= */
   function handleJsonFile(file) {
     if (!file) return;
@@ -1262,13 +1218,24 @@
     reader.onload = function(e) {
       try {
         const parsed = JSON.parse(e.target.result);
-        if (parsed && Array.isArray(parsed.semesters)) {
+        if (parsed && Array.isArray(parsed.semesters) && parsed.semesters.length > 0) {
           semesterData = parsed;
+          activeSemesterNum = null;
           rebuildSemesterUI();
-          selectSemesterByNumber('blank');
-          alert('JSON डेटा सफलतापूर्वक लोड हो गया!');
+          updateSubjectBank();
+          // Clear table rows when new JSON loaded
+          for (let i = 1; i <= TOTAL_ROWS; i++) {
+            document.getElementById(`in-code-${i}`).value = '';
+            document.getElementById(`in-name-${i}`).value = '';
+            document.getElementById(`in-credits-${i}`).value = '';
+            document.getElementById(`in-gp-${i}`).value = '';
+            document.getElementById(`in-gl-${i}`).value = '';
+          }
+          document.getElementById('in-semester').value = '';
+          updateDoc();
+          alert(`JSON सफलतापूर्वक लोड हो गया! कुल ${parsed.semesters.length} सेमेस्टर उपलब्ध हैं। अब आप सेमेस्टर चुन सकते हैं।`);
         } else {
-          alert('अमान्य JSON फॉर्मेट: "semesters" array आवश्यक है।');
+          alert('अमान्य JSON फॉर्मेट: "semesters" array खाली या गायब है।');
         }
       } catch (err) {
         alert('JSON पढ़ने में त्रुटि: ' + err.message);
@@ -1302,7 +1269,7 @@
   });
 
   /* =========================================================
-     DRAG SEMESTER PILL / SUBJECT -> DROP ON SHEET
+     DRAG-DROP ON DOCUMENT SHEET
      ========================================================= */
   const docSheet = document.getElementById('doc-sheet');
 
@@ -1317,15 +1284,21 @@
 
   docSheet.addEventListener('drop', (e) => {
     docSheet.classList.remove('drag-over-sheet');
+
+    // If JSON file dropped onto sheet, load it
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      e.preventDefault();
+      handleJsonFile(e.dataTransfer.files[0]);
+      return;
+    }
+
     const data = e.dataTransfer.getData('text/plain') || '';
 
-    // If dropped on a row directly, row handler already stopped propagation.
     if (data.startsWith('SUBJECT::')) {
       e.preventDefault();
       const parts = data.split('::');
       const code = parts[2] || '';
       const name = parts.slice(3).join('::') || '';
-      // Fill first empty row
       let targetRow = 1;
       for (let i = 1; i <= TOTAL_ROWS; i++) {
         if (!document.getElementById(`in-code-${i}`).value.trim()) {
@@ -1344,7 +1317,7 @@
   });
 
   /* =========================================================
-     RESET TO BLANK TEMPLATE
+     RESET TO BLANK
      ========================================================= */
   function resetToBlank() {
     document.querySelectorAll('.demo-interface input[type="text"]').forEach(inp => inp.value = '');
@@ -1365,6 +1338,7 @@
       document.getElementById(`in-gl-${i}`).value = '';
     }
 
+    // If JSON was loaded, keep its pills but reset active selection to blank
     highlightActiveSemesterPill();
     updateSubjectBank();
     updateDoc();
@@ -1396,7 +1370,9 @@
   });
   window.addEventListener('afterprint', fitPreviewToScreen);
 
-  // Init
+  /* =========================================================
+     INIT: NO SEMESTERS PRELOADED
+     ========================================================= */
   rebuildSemesterUI();
   updateSubjectBank();
   updateDoc();
@@ -1404,4 +1380,4 @@
 </script>
 
 </body>
-</html>
+  </html>
